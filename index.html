@@ -821,6 +821,17 @@
 
             <!-- Uplifting 2-3 Sentence Interpretation -->
             <p id="result-interpretation" class="text-sm text-[#FBF6E4]/95 leading-relaxed"></p>
+
+            <!-- Small Daily Action Tip -->
+            <div
+              id="result-action-tip-box"
+              class="hidden rounded-xl bg-[#041914]/75 border border-[#D4AF37]/30 px-3 py-2.5 flex-col gap-1"
+            >
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">
+                💡 Lời khuyên hành động nhỏ trong ngày
+              </span>
+              <p id="result-action-tip" class="text-xs sm:text-[13px] text-[#F3E5AB]/95 leading-relaxed"></p>
+            </div>
           </div>
         </section>
 
@@ -1151,32 +1162,116 @@
             label: 'Tài lộc',
             icon: '💰',
             readings: [
-              'Dòng chảy tài chính hôm nay mở ra nhiều tín hiệu khởi sắc bất ngờ. Hãy mạnh dạn nắm bắt cơ hội đầu tư nhỏ hoặc lời mời hợp tác giá trị.',
-              'Vượng khí tụ về giúp các kế hoạch thu nhập và giao dịch của bạn diễn ra hanh thông. Sự quyết đoán kết hợp bình tĩnh sẽ nhân đôi thành quả.',
-              'Cát khí nâng đỡ mang đến lộc nhỏ bất ngờ hoặc tin vui về tiền bạc trong ngày. Giữ tâm thế rộng mở để đón nhận trọn vẹn nguồn năng lượng thịnh vượng.',
-              'Nguồn lực tài chính đang dần ổn định và sinh sôi bền vững theo đúng nhịp bạn kỳ vọng. Một quyết định khéo léo hôm nay sẽ tạo nền tảng vững vàng cho cả tuần.'
+              'Tín hiệu hanh thông về mặt giao dịch và kết nối. Hôm nay là thời điểm tốt để bạn rà soát lại kế hoạch tài chính, chủ động trao đổi với khách hàng hoặc đối tác để mở ra cơ hội hợp tác mới.',
+              'Năng lượng của sự tích lũy và bền bỉ. Những nỗ lực âm thầm của bạn trong thời gian qua đang dần kết trái. Hãy giữ sự tỉnh táo trong chi tiêu và ưu tiên các giá trị bền vững.',
+              'Thông điệp đồng hành gợi mở tư duy dòng tiền linh hoạt. Khi bạn biết trân trọng giá trị của từng đồng tiền làm ra, cơ hội gia tăng thu nhập từ chuyên môn sẵn có sẽ tự nhiên tìm đến.',
+              'Tín hiệu thuận lợi cho việc thương thảo, báo giá và chốt kế hoạch kinh doanh. Sự rõ ràng, minh bạch và thái độ chân thành hôm nay chính là chìa khóa thu hút sự tin tưởng từ người đối diện.',
+              'Gợi ý năng lượng về sự cân bằng giữa cho đi và nhận lại. Một lời giới thiệu thiện chí hoặc sự hỗ trợ kịp thời cho đồng nghiệp hôm nay có thể gieo mầm cho những cơ hội hợp tác tốt đẹp về sau.',
+              'Dòng chảy tài chính đang ủng hộ những quyết định có tính kỷ luật và tầm nhìn dài hạn. Thay vì vội vã chạy theo xu hướng ngắn hạn, hãy đặt niềm tin vào kế hoạch bạn đã nghiên cứu kỹ lưỡng.',
+              'Thông điệp tích cực về quý nhân trong lĩnh vực kinh doanh và đầu tư tri thức. Một cuộc trò chuyện cởi mở với người có kinh nghiệm hôm nay có thể giúp bạn nhìn ra góc nhìn mới đầy giá trị.',
+              'Tín hiệu thuận lợi cho việc tối ưu hóa nguồn lực hiện có. Đôi khi sự thịnh vượng không đến từ việc tìm thêm cái mới, mà từ việc sắp xếp lại những sản phẩm, dịch vụ hoặc dự án đang dang dở.',
+              'Gợi ý năng lượng về sự hào phóng có trí tuệ và tâm thế đủ đầy. Khi bạn không còn lo âu thái quá về thiếu hụt, trực giác nắm bắt cơ hội giá trị của bạn sẽ trở nên sắc bén hơn.',
+              'Tín hiệu khởi sắc dành cho những ai kiên trì xây dựng uy tín cá nhân. Chất lượng công việc bạn bàn giao hôm nay sẽ âm thầm trở thành lời giới thiệu hiệu quả nhất cho thu nhập tương lai.',
+              'Năng lượng hài hòa hỗ trợ việc phân bổ tài sản và thời gian hợp lý. Hãy ưu tiên đầu tư vào những hạng mục giúp bạn tiết kiệm công sức lâu dài hoặc nâng cao hiệu suất sinh lời.',
+              'Thông điệp đồng hành nhắc nhở bạn trân trọng những thành quả nhỏ mỗi ngày. Sự biết ơn và thái độ điềm tĩnh trước biến động sẽ giúp bạn thu hút những đối tác cùng tần số tích cực.'
+            ],
+            actionTips: [
+              'Liệt kê 3 khoản ưu tiên tài chính quan trọng nhất trong tuần và nhắn tin chăm sóc ít nhất một khách hàng hoặc đối tác thân thiết.',
+              'Dành 10 phút tối nay ghi chép lại các khoản thu chi trong ngày và trích một phần nhỏ vào quỹ dự phòng dài hạn.',
+              'Rà soát lại một kỹ năng thế mạnh của bản thân và nghĩ xem bạn có thể tạo thêm giá trị hoặc dịch vụ hữu ích nào từ đó.',
+              'Chuẩn bị trước 3 lợi ích cốt lõi bạn mang lại cho đối phương trước khi bước vào bất kỳ cuộc trao đổi công việc hay bán hàng nào.',
+              'Chia sẻ một thông tin hữu ích hoặc kết nối hai người quen phù hợp với nhau mà không đặt nặng kỳ vọng đáp lại.',
+              'Trì hoãn mọi quyết định mua sắm cảm tính trong vòng 24 giờ để giữ vững sự chủ động cho ngân sách cá nhân.',
+              'Chủ động đặt câu hỏi hoặc hẹn trò chuyện ngắn với một người bạn ngưỡng mộ về tư duy quản lý tài chính và công việc.',
+              'Kiểm tra lại danh sách các đơn hàng, báo giá hoặc ý tưởng cũ bị bỏ quên và gửi lời hỏi thăm nhẹ nhàng để khơi lại mạch kết nối.',
+              'Dọn dẹp gọn gàng ví tiền, bàn làm việc và thanh toán dứt điểm một khoản phí nhỏ còn tồn đọng để đầu óc thêm thông thoáng.',
+              'Chăm chút thêm 10% độ chỉn chu cho sản phẩm hoặc dịch vụ bạn đang cung cấp để tạo ấn tượng vượt mong đợi.',
+              'Hủy đăng ký một dịch vụ hoặc gói chi tiêu định kỳ không còn sử dụng để tối ưu hóa dòng tiền mỗi tháng.',
+              'Ghi xuống 2 điều thuận lợi về tài chính hoặc công việc bạn đã đạt được trong tháng này để củng cố niềm tin vững vàng.'
             ]
           },
           'cong-viec': {
             label: 'Công việc',
             icon: '💼',
             readings: [
-              'Trí tuệ minh mẫn và phong thái tự tin giúp bạn giải quyết gọn gàng mọi đầu việc quan trọng. Đây là thời điểm lý tưởng để đề xuất ý tưởng mới với cấp trên hoặc đối tác.',
-              'Quý nhân đồng hành giúp công việc tiến triển suôn sẻ hơn mong đợi. Sự tỉ mỉ và tinh thần cầu tiến của bạn sẽ ghi dấu ấn rõ nét hôm nay.',
-              'Năng lượng tập trung đạt đỉnh cao giúp bạn tháo gỡ nút thắt tồn đọng lâu ngày. Đừng ngại chủ động kết nối, câu trả lời tích cực đang chờ phía trước.',
-              'Mọi nỗ lực bền bỉ thời gian qua bắt đầu kết trái ngọt trong ngày hôm nay. Hãy giữ vững nhịp độ làm việc ổn định và tin tưởng vào năng lực bản thân.'
+              'Gợi ý năng lượng của sự minh mẫn và khả năng tập trung sâu. Hôm nay rất thuận lợi để bạn xử lý những đầu việc đòi hỏi tư duy phân tích hoặc hoàn thiện nốt các nhiệm vụ tồn đọng.',
+              'Tín hiệu thuận lợi trong giao tiếp công sở và làm việc nhóm. Lắng nghe chủ động và trình bày mạch lạc sẽ giúp đề xuất của bạn nhận được sự đồng thuận cao từ đồng nghiệp và cấp trên.',
+              'Thông điệp đồng hành khơi dậy nguồn cảm hứng sáng tạo mới mẻ. Đừng ngại thử một phương pháp tiếp cận khác biệt cho bài toán quen thuộc, bạn sẽ bất ngờ với hiệu quả mang lại.',
+              'Năng lượng của bản lĩnh và sự chuyên nghiệp. Những thử thách nhỏ trong ngày chỉ là phép thử giúp bạn khẳng định năng lực tổ chức và giữ vững uy tín trước tập thể.',
+              'Tín hiệu khởi sắc cho lộ trình phát triển năng lực chuyên môn. Một tài liệu hay, một buổi trao đổi nghề nghiệp hoặc lời góp ý thẳng thắn hôm nay đều là chất liệu quý để bạn bứt phá.',
+              'Gợi ý năng lượng về sự sắp xếp khoa học và nhịp độ làm việc bền sức. Biết nói không đúng lúc với những việc ngoài trọng tâm sẽ giúp bạn bảo toàn hiệu suất đỉnh cao.',
+              'Thông điệp đồng hành nâng đỡ tinh thần hợp tác và gắn kết. Khi bạn chủ động ghi nhận đóng góp của người khác, không khí làm việc xung quanh cũng trở nên nhẹ nhàng và hiệu quả hơn.',
+              'Tín hiệu thuận lợi để bạn rà soát lại mục tiêu nghề nghiệp trung hạn. Những bước đi chắc chắn ở hiện tại đang âm thầm mở ra cánh cửa cho vai trò và trách nhiệm lớn hơn.',
+              'Năng lượng cân bằng giúp bạn chuyển hóa áp lực thành sự điềm tĩnh. Thay vì lo lắng về khối lượng việc phía trước, hãy tập trung hoàn thành từng phần với tâm thế chủ động và nhẹ nhõm.',
+              'Gợi ý năng lượng cho việc dọn dẹp và hệ thống hóa quy trình cá nhân. Khi dữ liệu, lịch trình và bàn làm việc ngăn nắp, dòng chảy tư duy của bạn cũng trở nên sắc bén hơn hẳn.',
+              'Thông điệp tích cực dành cho những người đang chuẩn bị thuyết trình, đàm phán hoặc khởi động dự án mới. Sự chuẩn bị kỹ lưỡng kết hợp với thái độ cầu thị sẽ giúp bạn tỏa sáng tự nhiên.',
+              'Tín hiệu thuận lợi về sự kiên trì và tinh thần học hỏi không ngừng. Dù tiến độ có thể chậm hơn kỳ vọng một chút, từng bước tiến vững chắc hôm nay đều đang đưa bạn đi đúng hướng.'
+            ],
+            actionTips: [
+              'Tắt thông báo không cần thiết trong 45 phút đầu giờ làm việc để giải quyết dứt điểm một đầu việc quan trọng nhất.',
+              'Tóm tắt rõ 3 ý chính trước khi phát biểu trong cuộc họp hoặc gửi email để người nhận nắm bắt thông tin nhanh chóng.',
+              'Thay đổi nhẹ không gian làm việc hoặc phác thảo ý tưởng mới ra giấy tay trong 10 phút trước khi mở máy tính.',
+              'Chia nhỏ nhiệm vụ lớn khiến bạn chần chừ thành 3 bước thật đơn giản và bắt tay làm ngay bước đầu tiên trong 5 phút.',
+              'Dành 15 phút đọc một bài viết chuyên ngành hoặc ghi chú lại một bài học mới rút ra từ công việc hôm nay.',
+              'Chọn tối đa 3 việc phải hoàn thành trước khi kết thúc ngày làm việc và sắp xếp chúng theo thứ tự ưu tiên rõ ràng.',
+              'Gửi một lời cảm ơn hoặc ghi nhận chân thành tới một đồng nghiệp đã hỗ trợ bạn trong thời gian gần đây.',
+              'Cập nhật lại danh sách những thành tựu nổi bật bạn đã hoàn thành trong quý này vào sổ tay phát triển sự nghiệp.',
+              'Đứng dậy vươn vai, uống một ly nước và hít thở sâu 3 nhịp mỗi khi chuyển tiếp giữa hai đầu việc căng thẳng.',
+              'Sắp xếp lại hộp thư đến hoặc thư mục tài liệu đang lộn xộn trong 10 phút để giảm tải áp lực thị giác.',
+              'Tập dượt mở đầu bài trình bày hoặc câu trả lời trọng tâm thành tiếng một lần trước khi trao đổi chính thức.',
+              'Tổng kết 2 việc bạn đã làm tốt hôm nay trước khi rời bàn làm việc để khép lại ngày mới đầy tự tin.'
             ]
           },
           'van-may': {
             label: 'Vận may',
             icon: '✨',
             readings: [
-              'Hào quang cát lành bao quanh giúp mọi bước đi của bạn hôm nay đều gặp thuận lợi tự nhiên. Một cuộc gặp gỡ tình cờ có thể mở ra niềm vui đáng nhớ.',
-              'Trực giác hôm nay đặc biệt nhạy bén, dẫn lối bạn đến những lựa chọn đúng đắn nhất. Hãy mỉm cười đón nhận những điều bất ngờ dịu dàng từ cuộc sống.',
-              'Khí vận hanh thông giúp tâm trí nhẹ nhàng, thu hút nhiều tin vui từ gia đình và bạn bè. Năng lượng tích cực bạn lan tỏa sẽ quay trở lại gấp bội.',
-              'Hôm nay là ngày thuận lợi để khởi đầu một thói quen tốt hoặc thử sức với điều mới mẻ. Mọi sự an yên và suôn sẻ đang đứng về phía bạn.'
+              'Thông điệp đồng hành mang đến cảm giác nhẹ nhõm và an yên từ bên trong. Khi tâm trí thư thái, bạn sẽ dễ dàng nhận ra những niềm vui giản dị và sự trùng hợp dễ thương suốt cả ngày.',
+              'Tín hiệu thuận lợi của năng lượng tích cực và nụ cười lan tỏa. Sự thân thiện, cởi mở của bạn hôm nay có thể trở thành điểm sáng ấm áp cho chính bạn và những người xung quanh.',
+              'Gợi ý năng lượng chữa lành giúp gác lại những băn khoăn cũ. Hôm nay thích hợp để bạn bao dung với bản thân hơn, tin rằng mọi việc đang dần sắp xếp theo nhịp điệu êm đẹp nhất.',
+              'Thông điệp tinh thần nhắc bạn tin vào trực giác nhẹ nhàng của chính mình. Những lựa chọn xuất phát từ sự bình tĩnh và thiện lương thường dẫn lối tới những cuộc gặp gỡ đầy duyên lành.',
+              'Tín hiệu an lành cho đời sống tinh thần và các mối quan hệ gia đình, bạn bè. Một bữa ăn ấm áp hoặc cuộc trò chuyện chân thành sẽ tiếp thêm cho bạn rất nhiều động lực dịu dàng.',
+              'Gợi ý năng lượng của sự biết ơn và góc nhìn lạc quan. Ngay cả trong một lịch trình bận rộn, việc dừng lại trân trọng một khoảnh khắc đẹp cũng đủ làm cả ngày bừng sáng.',
+              'Thông điệp đồng hành khơi mở tinh thần trải nghiệm nhẹ nhàng. Hôm nay rất hợp để bạn thử một món mới, đi một con đường quen theo góc nhìn mới, hoặc bắt đầu một thói quen lành mạnh.',
+              'Năng lượng hài hòa giúp tâm trí thoát khỏi sự vội vã thường nhật. Khi bạn cho phép mình chậm lại một nhịp, những ý tưởng hay và tin vui tinh thần sẽ tự nhiên ghé thăm.',
+              'Tín hiệu thuận lợi cho sự kết nối đồng điệu. Một lời động viên đúng lúc từ ai đó, hoặc một cuốn sách, câu nói tình cờ bắt gặp hôm nay có thể mang đến câu trả lời bạn đang tìm.',
+              'Gợi ý năng lượng về sự cân bằng thân - tâm - trí. Chăm sóc giấc ngủ, bữa ăn đủ chất và giữ không gian sống thoáng đãng chính là cách thiết thực nhất để thu hút vận khí tốt.',
+              'Thông điệp đồng hành mang hơi thở của sự hanh thông và thư thái. Hãy để mọi kế hoạch diễn ra tự nhiên thay vì gượng ép, sự linh hoạt sẽ mang lại cho bạn kết quả dễ chịu bất ngờ.',
+              'Tín hiệu ấm áp nhắc rằng bạn luôn được nâng đỡ bởi những thiện duyên quanh mình. Giữ trái tim rộng mở và tinh thần tích cực sẽ giúp bạn thu hút thêm nhiều điều may lành mỗi ngày.'
+            ],
+            actionTips: [
+              'Dành 5 phút yên tĩnh thưởng thức một tách trà hoặc bản nhạc yêu thích mà không nhìn vào màn hình điện thoại.',
+              'Chủ động mỉm cười, chào hỏi hoặc gửi một tin nhắn hỏi thăm ngắn tới người thân mà bạn đã lâu chưa trò chuyện.',
+              'Viết ra một điều khiến bạn bận lòng rồi gấp gọn lại, tự nhủ bản thân xứng đáng có một buổi tối thật bình yên.',
+              'Đi dạo ngắn ngoài trời hoặc ngắm nhìn bầu trời xanh trong 10 phút để nạp lại năng lượng tự nhiên.',
+              'Dành trọn sự chú ý, lắng nghe không ngắt lời khi trò chuyện cùng người thân hoặc bạn bè trong hôm nay.',
+              'Ghi nhớ 3 điều nhỏ bé khiến bạn cảm thấy biết ơn trong ngày hôm nay trước khi đi ngủ.',
+              'Tự thưởng cho bản thân một niềm vui lành mạnh nho nhỏ như đọc vài trang sách hay chăm sóc một chậu cây xanh.',
+              'Thực hành hít sâu 4 giây, giữ 4 giây và thở ra nhẹ nhàng 6 giây mỗi khi cảm thấy nhịp sống trở nên gấp gáp.',
+              'Chia sẻ một câu nói truyền cảm hứng hoặc lan tỏa một hành động tử tế nhỏ tới người bạn gặp trong ngày.',
+              'Mở cửa sổ đón ánh sáng tự nhiên và uống đủ nước trong ngày để cơ thể luôn tràn đầy sinh lực.',
+              'Sắp xếp lại góc nghỉ ngơi gọn gàng hơn một chút để đón nhận giấc ngủ sâu và êm ái vào cuối ngày.',
+              'Nói một lời tử tế với chính mình trước gương vào hôm nay để nuôi dưỡng sự tự tin và bình an.'
             ]
           }
+        };
+
+        const PAIR_RESONANCE = {
+          '68': 'cặp số 68 gợi nhắc nhịp điệu sinh sôi hài hòa và thuận lợi trong giao tiếp',
+          '86': 'cặp số 86 biểu trưng cho sự mở rộng cơ hội và dòng chảy công việc thông suốt',
+          '39': 'cặp số 39 mang thông điệp kiên định, từng bước thu hút sự tin cậy từ cộng sự',
+          '79': 'cặp số 79 gắn với tinh thần bền bỉ, giúp biến ý tưởng tâm huyết thành kết quả thực tế',
+          '88': 'cặp số song phát 88 đại diện cho sự cân đối, vững chãi và tư duy phát triển lâu dài',
+          '99': 'cặp số 99 tượng trưng cho độ chín muồi của kinh nghiệm và tâm thế điềm tĩnh',
+          '16': 'cặp số 16 gợi ý một khởi đầu mạch lạc trên nền tảng kỹ năng sẵn có',
+          '28': 'cặp số 28 khơi gợi sự đồng thuận, dễ gặp người cùng chí hướng hỗ trợ',
+          '56': 'cặp số 56 mang nhịp điệu cân bằng giữa nỗ lực cá nhân và thời điểm phù hợp',
+          '18': 'cặp số 18 hướng tới sự chủ động vươn lên và tinh thần tự tin mở lối',
+          '26': 'cặp số 26 nhắc về giá trị của sự hợp tác êm đẹp và lắng nghe thấu đáo',
+          '38': 'cặp số 38 kết hợp giữa sáng tạo linh hoạt và kỷ luật hành động',
+          '78': 'cặp số 78 gợi mở bước chuyển mình tích cực sau quá trình chuẩn bị âm thầm',
+          '89': 'cặp số 89 biểu thị đà tiến triển ổn định hướng về mục tiêu dài hạn',
+          '98': 'cặp số 98 tượng trưng cho sự chắt lọc tinh hoa và quyết đoán đúng lúc'
         };
 
         // =====================================================================
@@ -1225,6 +1320,8 @@
           resultModeTag: document.getElementById('result-mode-tag'),
           seededNotice: document.getElementById('seeded-notice'),
           resultInterpretation: document.getElementById('result-interpretation'),
+          resultActionTipBox: document.getElementById('result-action-tip-box'),
+          resultActionTip: document.getElementById('result-action-tip'),
           downloadCardBtn: document.getElementById('btn-download-card'),
           pinBtn: document.getElementById('btn-pin-home'),
           historyBtn: document.getElementById('btn-open-history'),
@@ -1482,14 +1579,38 @@
           const prosperity = 88 + Math.floor(nextFloat() * 12);
 
           const meta = INTENTION_META[state.intention];
-          const readingIndex = Math.floor(nextFloat() * meta.readings.length);
-          const readingText = meta.readings[readingIndex];
-
           const digitSum = digits.split('').reduce((acc, ch) => acc + Number(ch), 0);
-          const harmonyPhrase =
-            digitSum % 2 === 0
-              ? `Bộ số ${digits} mang trường năng lượng cân bằng âm dương, trợ lực mạnh mẽ cho phương diện ${meta.label.toLowerCase()}.`
-              : `Bộ số ${digits} mang xung lực bứt phá, khơi thông cát khí cho hành trình ${meta.label.toLowerCase()} hôm nay.`;
+
+          // Detect notable auspicious 2-digit pair inside the drawn sequence (prefer trailing pair)
+          let matchedPair = null;
+          for (let i = digits.length - 2; i >= 0; i--) {
+            const pair = digits.slice(i, i + 2);
+            if (PAIR_RESONANCE[pair]) {
+              matchedPair = pair;
+              break;
+            }
+          }
+
+          // Smart deterministic index mapping based on digit pattern + intention seed
+          const pairSeed = matchedPair ? Number(matchedPair) : Number(digits.slice(-2));
+          const selectedIdx =
+            (digitSum * 3 + pairSeed + Math.floor(nextFloat() * meta.readings.length)) % meta.readings.length;
+          const readingText = meta.readings[selectedIdx];
+          const actionTip = meta.actionTips[selectedIdx % meta.actionTips.length];
+
+          let resonanceLead = '';
+          if (matchedPair) {
+            resonanceLead = `Gợi ý năng lượng từ bộ số ${digits}: ${PAIR_RESONANCE[matchedPair]}, rất phù hợp cho phương diện ${meta.label.toLowerCase()}.`;
+          } else {
+            const lastDigit = Number(digits[digits.length - 1]);
+            if (lastDigit === 6 || lastDigit === 8 || lastDigit === 9) {
+              resonanceLead = `Thông điệp đồng hành cùng bộ số ${digits}: nhịp năng lượng thuận hòa giúp bạn thêm tự tin khi chăm chút cho mục tiêu ${meta.label.toLowerCase()}.`;
+            } else if (digitSum % 2 === 0) {
+              resonanceLead = `Gợi ý năng lượng từ bộ số ${digits}: tổng số cân bằng nhắc bạn giữ tâm thế điềm tĩnh và chủ động trên hành trình ${meta.label.toLowerCase()}.`;
+            } else {
+              resonanceLead = `Thông điệp đồng hành cùng bộ số ${digits}: nhịp số mang tinh thần tích cực, khích lệ bạn từng bước vun đắp phương diện ${meta.label.toLowerCase()} hôm nay.`;
+            }
+          }
 
           return {
             id: `${Date.now()}-${Math.floor(Math.random() * 1000)}`,
@@ -1505,7 +1626,8 @@
             isSeeded,
             birthDate: isSeeded ? state.birthDate.trim() : '',
             gender: state.gender,
-            message: `${harmonyPhrase} ${readingText}`
+            message: `${resonanceLead} ${readingText}`,
+            actionTip
           };
         }
 
@@ -1845,6 +1967,16 @@
           el.resultIntentionTag.textContent = `${result.intentionIcon} ${result.intentionLabel}`;
           el.resultModeTag.textContent = `Chế độ ${result.mode} Số`;
           el.resultInterpretation.textContent = result.message;
+
+          if (result.actionTip) {
+            el.resultActionTip.textContent = result.actionTip;
+            el.resultActionTipBox.classList.remove('hidden');
+            el.resultActionTipBox.classList.add('flex');
+          } else {
+            el.resultActionTip.textContent = '';
+            el.resultActionTipBox.classList.add('hidden');
+            el.resultActionTipBox.classList.remove('flex');
+          }
 
           if (result.isSeeded) {
             el.seededNotice.classList.remove('hidden');
@@ -2227,15 +2359,45 @@
             ctx.font = `700 31px ${FONT_SANS}`;
             ctx.fillText(`🔥 CHỈ SỐ VƯỢNG KHÍ: ${res.prosperity}% • ĐẠI CÁT`, W / 2, 1121);
 
-            // 8. Uplifting Energy Message
+            // 8. Uplifting Energy Message & Small Daily Action Tip
             ctx.fillStyle = '#FBF6E4';
-            ctx.font = `500 33px ${FONT_SANS}`;
-            const lines = wrapCanvasText(ctx, res.message, W - 200);
-            let lineY = 1248;
-            lines.slice(0, 7).forEach((line) => {
+            ctx.font = `500 30px ${FONT_SANS}`;
+            const messageLines = wrapCanvasText(ctx, res.message, W - 180);
+            const hasTip = Boolean(res.actionTip);
+            const maxMsgLines = hasTip ? 6 : 8;
+            let lineY = hasTip ? 1218 : 1248;
+            const lineStep = hasTip ? 44 : 50;
+
+            messageLines.slice(0, maxMsgLines).forEach((line) => {
               ctx.fillText(line, W / 2, lineY);
-              lineY += 52;
+              lineY += lineStep;
             });
+
+            if (hasTip) {
+              ctx.font = `500 26px ${FONT_SANS}`;
+              const tipLines = wrapCanvasText(ctx, res.actionTip, W - 260).slice(0, 3);
+              const boxHeight = 68 + tipLines.length * 36;
+              const boxY = Math.min(lineY + 14, 1656 - boxHeight);
+
+              drawRoundedRectPath(ctx, 100, boxY, W - 200, boxHeight, 24);
+              ctx.fillStyle = 'rgba(4, 25, 20, 0.78)';
+              ctx.fill();
+              ctx.strokeStyle = 'rgba(212, 175, 55, 0.45)';
+              ctx.lineWidth = 1.8;
+              ctx.stroke();
+
+              ctx.fillStyle = '#D4AF37';
+              ctx.font = `700 22px ${FONT_SANS}`;
+              ctx.fillText('💡 LỜI KHUYÊN HÀNH ĐỘNG NHỎ TRONG NGÀY', W / 2, boxY + 38);
+
+              ctx.fillStyle = '#F3E5AB';
+              ctx.font = `500 26px ${FONT_SANS}`;
+              let tipY = boxY + 78;
+              tipLines.forEach((tLine) => {
+                ctx.fillText(tLine, W / 2, tipY);
+                tipY += 36;
+              });
+            }
 
             // 9. Bottom Brand Signature
             ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
@@ -2251,7 +2413,7 @@
 
             ctx.fillStyle = 'rgba(243, 229, 171, 0.72)';
             ctx.font = `500 24px ${FONT_SANS}`;
-            ctx.fillText('Minh bạch • Ngẫu nhiên 100% • Giải trí tích cực', W / 2, 1805);
+            ctx.fillText('Thông điệp giải trí & tham khảo tinh thần tích cực', W / 2, 1805);
 
             // Render data URL for immediate modal display (safe for long-press/right-click save)
             const dataUrl = canvas.toDataURL('image/png');
