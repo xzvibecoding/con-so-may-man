@@ -1,0 +1,2332 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Con Số May Mắn — Định Vị Năng Lượng &amp; Quay Số Hoàng Gia</title>
+    <meta
+      name="description"
+      content="Ứng dụng quay số may mắn phong cách hoàng gia với cơ chế giữ 3 giây truyền năng lượng, định vị bản mệnh trong ngày và tải thẻ xin vía HD."
+    />
+    <meta property="og:title" content="Con Số May Mắn" />
+    <meta
+      property="og:description"
+      content="Ứng dụng quay số may mắn phong cách hoàng gia với cơ chế giữ 3 giây truyền năng lượng, định vị bản mệnh trong ngày và tải thẻ xin vía HD."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#06231D" />
+
+    <!-- Fonts supporting full Vietnamese diacritics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Local Tailwind CSS compiled via Vite -->
+    <link rel="stylesheet" href="/src/index.css" />
+
+    <style>
+      :root {
+        --emerald-deepest: #041914;
+        --emerald-royal: #06231d;
+        --emerald-surface: #0b382f;
+        --emerald-card: rgba(7, 37, 30, 0.84);
+        --gold-primary: #d4af37;
+        --gold-champagne: #f3e5ab;
+        --gold-burnished: #9e7b1b;
+        --ivory-text: #fbf6e4;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background: linear-gradient(165deg, #041914 0%, #06231d 45%, #0b382f 100%);
+        color: var(--ivory-text);
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        overflow-x: hidden;
+      }
+
+      .font-display {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+      }
+
+      .font-mono-num {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .gold-text-gradient {
+        background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 48%, #f8ecc2 75%, #b88a1e 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .gold-btn-gradient {
+        background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 55%, #b88a1e 100%);
+        color: #051c17;
+      }
+
+      .gold-border-glow {
+        border: 1px solid rgba(212, 175, 55, 0.36);
+        box-shadow:
+          0 16px 40px -16px rgba(0, 0, 0, 0.72),
+          inset 0 1px 0 rgba(243, 229, 171, 0.16);
+      }
+
+      .royal-card {
+        background: linear-gradient(180deg, rgba(11, 56, 47, 0.78) 0%, rgba(5, 28, 23, 0.9) 100%);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      /* 3D Mechanical Slot Machine Styling */
+      .machine-chassis {
+        background: linear-gradient(180deg, #0f463a 0%, #06251e 50%, #041813 100%);
+        border: 1.5px solid rgba(212, 175, 55, 0.55);
+        box-shadow:
+          0 20px 50px -14px rgba(0, 0, 0, 0.85),
+          0 0 36px -10px rgba(212, 175, 55, 0.22),
+          inset 0 1px 0 rgba(243, 229, 171, 0.35),
+          inset 0 -2px 6px rgba(0, 0, 0, 0.6);
+      }
+
+      .machine-bezel {
+        background: linear-gradient(180deg, #03130f 0%, #072720 50%, #020e0b 100%);
+        border: 1px solid rgba(212, 175, 55, 0.38);
+        box-shadow:
+          inset 0 10px 22px rgba(0, 0, 0, 0.9),
+          inset 0 -10px 22px rgba(0, 0, 0, 0.9),
+          0 1px 0 rgba(243, 229, 171, 0.14);
+      }
+
+      .reel-window {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          180deg,
+          #020c0a 0%,
+          #092d25 22%,
+          #0e3e33 50%,
+          #092d25 78%,
+          #020c0a 100%
+        );
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        box-shadow:
+          inset 0 12px 16px -6px rgba(0, 0, 0, 0.92),
+          inset 0 -12px 16px -6px rgba(0, 0, 0, 0.92),
+          inset 0 0 10px rgba(212, 175, 55, 0.08);
+        perspective: 400px;
+      }
+
+      .reel-window::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.58) 0%,
+          rgba(243, 229, 171, 0.06) 44%,
+          rgba(255, 255, 255, 0.09) 50%,
+          rgba(243, 229, 171, 0.03) 56%,
+          rgba(0, 0, 0, 0.62) 100%
+        );
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      .reel-window.locked {
+        border-color: rgba(243, 229, 171, 0.85);
+        box-shadow:
+          inset 0 10px 14px -6px rgba(0, 0, 0, 0.88),
+          inset 0 -10px 14px -6px rgba(0, 0, 0, 0.88),
+          0 0 16px rgba(212, 175, 55, 0.32);
+      }
+
+      .reel-strip {
+        display: flex;
+        flex-direction: column;
+        will-change: transform;
+      }
+
+      .reel-digit {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: #f3e5ab;
+        text-shadow:
+          0 2px 6px rgba(0, 0, 0, 0.85),
+          0 0 14px rgba(212, 175, 55, 0.35);
+        user-select: none;
+      }
+
+      /* Mechanical Gears */
+      @keyframes gearSpinCW {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes gearSpinCCW {
+        from {
+          transform: rotate(360deg);
+        }
+        to {
+          transform: rotate(0deg);
+        }
+      }
+
+      .gear-cw {
+        animation: gearSpinCW 14s linear infinite;
+        animation-play-state: paused;
+      }
+
+      .gear-ccw {
+        animation: gearSpinCCW 14s linear infinite;
+        animation-play-state: paused;
+      }
+
+      .machine-spinning .gear-cw {
+        animation-duration: 1.3s;
+        animation-play-state: running;
+      }
+
+      .machine-spinning .gear-ccw {
+        animation-duration: 1.3s;
+        animation-play-state: running;
+      }
+
+      .machine-charging .gear-cw,
+      .machine-charging .gear-ccw {
+        animation-duration: 3.6s;
+        animation-play-state: running;
+      }
+
+      /* Hold Button Core Aura */
+      @keyframes auraPulse {
+        0%,
+        100% {
+          box-shadow:
+            0 0 0 0 rgba(212, 175, 55, 0.35),
+            0 10px 30px -6px rgba(0, 0, 0, 0.8),
+            inset 0 2px 6px rgba(243, 229, 171, 0.25);
+        }
+        50% {
+          box-shadow:
+            0 0 0 10px rgba(212, 175, 55, 0),
+            0 10px 34px -4px rgba(212, 175, 55, 0.38),
+            inset 0 2px 10px rgba(243, 229, 171, 0.4);
+        }
+      }
+
+      .hold-core-idle {
+        animation: auraPulse 3s ease-in-out infinite;
+      }
+
+      .hold-core-charging {
+        transform: scale(0.95);
+        box-shadow:
+          0 0 36px rgba(243, 229, 171, 0.45),
+          inset 0 0 24px rgba(212, 175, 55, 0.42);
+      }
+
+      /* Custom Scrollbar for History Modal */
+      .royal-scroll::-webkit-scrollbar {
+        width: 6px;
+      }
+      .royal-scroll::-webkit-scrollbar-track {
+        background: rgba(4, 25, 20, 0.5);
+      }
+      .royal-scroll::-webkit-scrollbar-thumb {
+        background: rgba(212, 175, 55, 0.38);
+        border-radius: 9999px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .gear-cw,
+        .gear-ccw,
+        .hold-core-idle {
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="relative min-h-screen flex flex-col selection:bg-[#D4AF37]/30 selection:text-[#F3E5AB]">
+    <!-- Subtle Background Layer: Đông Sơn Bronze Drum & Feng-Shui Concentric SVG -->
+    <div
+      class="fixed inset-0 pointer-events-none overflow-hidden z-0 flex items-center justify-center"
+      aria-hidden="true"
+    >
+      <div
+        class="absolute top-[-15%] left-1/2 -translate-x-1/2 w-[780px] h-[780px] rounded-full opacity-25 blur-3xl"
+        style="background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, rgba(6, 35, 29, 0) 70%)"
+      ></div>
+
+      <svg
+        viewBox="0 0 1000 1000"
+        class="w-[920px] h-[920px] max-w-none opacity-[0.085] text-[#D4AF37]"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <!-- Outer Feng-Shui Orbital Rings -->
+        <circle cx="500" cy="500" r="470" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 10" />
+        <circle cx="500" cy="500" r="445" stroke="currentColor" stroke-width="2" />
+        <circle cx="500" cy="500" r="415" stroke="currentColor" stroke-width="1" />
+
+        <!-- Geometric Sawtooth Ring inspired by Trống Đồng Đông Sơn -->
+        <circle cx="500" cy="500" r="365" stroke="currentColor" stroke-width="1.5" stroke-dasharray="14 8" />
+        <circle cx="500" cy="500" r="320" stroke="currentColor" stroke-width="1" />
+        <circle cx="500" cy="500" r="260" stroke="currentColor" stroke-width="2" stroke-dasharray="2 8" />
+        <circle cx="500" cy="500" r="205" stroke="currentColor" stroke-width="1.4" />
+        <circle cx="500" cy="500" r="135" stroke="currentColor" stroke-width="1.6" />
+        <circle cx="500" cy="500" r="68" stroke="currentColor" stroke-width="2" />
+
+        <!-- 12-Ray Central Đông Sơn Star -->
+        <g stroke="currentColor" stroke-width="1.3">
+          <path d="M500 370 L514 432 L500 450 L486 432 Z" fill="currentColor" fill-opacity="0.35" />
+          <path d="M500 370 L514 432 L500 450 L486 432 Z" fill="currentColor" fill-opacity="0.35" transform="rotate(30 500 500)" />
+          <path d="M500 370 L514 432 L500 450 L486 432 Z" fill="currentColor" fill-opacity="0.35" transform="rotate(60 500 500)" />
+          <path d="M500 370 L514 432 L500 450 L486 432 Z" fill="currentColor" fill-opacity="0.35" transform="rotate(90 500 500)" />
+          <path d="M500 370 L514 432 L500 450 L486 432 Z" fill="currentColor" fill-opacity="0.35" transform="rotate(120 500 500)" />
+          <path d="M500 370 L514 432 L500 450 L486 432 Z" fill="currentColor" fill-opacity="0.35" transform="rotate(150 500 500)" />
+          <path d="M500 370 L514 432 L500 450 L486 432 Z" fill="currentColor" fill-opacity="0.35" transform="rotate(180 500 500)" />
+          <path d="M500 370 L514 432 L500 450 L486 432 Z" fill="currentColor" fill-opacity="0.35" transform="rotate(210 500 500)" />
+          <path d="M500 370 L514 432 L500 450 L486 432 Z" fill="currentColor" fill-opacity="0.35" transform="rotate(240 500 500)" />
+          <path d="M500 370 L514 432 L500 450 L486 432 Z" fill="currentColor" fill-opacity="0.35" transform="rotate(270 500 500)" />
+          <path d="M500 370 L514 432 L500 450 L486 432 Z" fill="currentColor" fill-opacity="0.35" transform="rotate(300 500 500)" />
+          <path d="M500 370 L514 432 L500 450 L486 432 Z" fill="currentColor" fill-opacity="0.35" transform="rotate(330 500 500)" />
+        </g>
+
+        <!-- Stylized Concentric Medallion Motifs -->
+        <g stroke="currentColor" stroke-width="1.1">
+          <circle cx="500" cy="225" r="18" />
+          <circle cx="500" cy="225" r="7" fill="currentColor" fill-opacity="0.35" />
+          <circle cx="500" cy="225" r="18" transform="rotate(45 500 500)" />
+          <circle cx="500" cy="225" r="18" transform="rotate(90 500 500)" />
+          <circle cx="500" cy="225" r="18" transform="rotate(135 500 500)" />
+          <circle cx="500" cy="225" r="18" transform="rotate(180 500 500)" />
+          <circle cx="500" cy="225" r="18" transform="rotate(225 500 500)" />
+          <circle cx="500" cy="225" r="18" transform="rotate(270 500 500)" />
+          <circle cx="500" cy="225" r="18" transform="rotate(315 500 500)" />
+        </g>
+
+        <!-- Radial Hairlines -->
+        <g stroke="currentColor" stroke-width="0.7" opacity="0.6">
+          <line x1="500" y1="55" x2="500" y2="180" />
+          <line x1="500" y1="820" x2="500" y2="945" />
+          <line x1="55" y1="500" x2="180" y2="500" />
+          <line x1="820" y1="500" x2="945" y2="500" />
+          <line x1="185" y1="185" x2="275" y2="275" />
+          <line x1="725" y1="725" x2="815" y2="815" />
+          <line x1="815" y1="185" x2="725" y2="275" />
+          <line x1="275" y1="725" x2="185" y2="815" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Header (Compact <= 56px, Mobile-first & Desktop balanced) -->
+    <header
+      class="sticky top-0 z-30 h-14 border-b border-[#D4AF37]/25 bg-[#041914]/85 backdrop-blur-md"
+    >
+      <div class="max-w-6xl mx-auto h-full px-3 sm:px-6 flex items-center justify-between gap-2">
+        <!-- Left: Gold Feng-Shui Logo + Brand Name -->
+        <a
+          href="#"
+          class="flex items-center gap-2 min-w-0 shrink-0 focus-visible:outline-2 focus-visible:outline-[#F3E5AB] rounded-lg py-1"
+          aria-label="Con Số May Mắn"
+        >
+          <span
+            class="w-8 h-8 rounded-full flex items-center justify-center border border-[#D4AF37]/60 bg-[#082E25] shadow-inner shrink-0"
+          >
+            <svg viewBox="0 0 36 36" class="w-5 h-5 text-[#F3E5AB]" fill="none" aria-hidden="true">
+              <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="18" cy="18" r="9.5" stroke="#D4AF37" stroke-width="1.1" stroke-dasharray="2.5 2.5" />
+              <rect x="13.5" y="13.5" width="9" height="9" rx="1.2" stroke="currentColor" stroke-width="1.4" />
+              <circle cx="18" cy="18" r="2" fill="#D4AF37" />
+            </svg>
+          </span>
+          <span
+            class="font-display text-sm sm:text-lg font-bold tracking-wider uppercase gold-text-gradient whitespace-nowrap"
+          >
+            CON SỐ MAY MẮN
+          </span>
+        </a>
+
+        <!-- Right: Pin Pill Button + History Clock Icon -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button
+            id="btn-pin-home"
+            type="button"
+            class="min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3.5 py-1.5 rounded-full border border-[#D4AF37]/65 bg-[#093229]/80 hover:bg-[#0D4438] text-[#F3E5AB] text-[11px] sm:text-xs font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+          >
+            <span aria-hidden="true">📌</span>
+            <span class="hidden min-[380px]:inline">Ghim ra màn hình chính</span>
+            <span class="min-[380px]:hidden">Ghim màn hình</span>
+          </button>
+
+          <button
+            id="btn-open-history"
+            type="button"
+            class="min-h-[40px] min-w-[40px] sm:px-3 py-1.5 rounded-full border border-[#D4AF37]/35 bg-[#072921]/80 hover:border-[#D4AF37]/70 hover:bg-[#0B392F] text-[#F3E5AB] text-xs font-medium flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+            aria-label="Xem lịch sử quay số"
+            title="Lịch sử"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="w-4 h-4 text-[#D4AF37] shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+            <span class="hidden sm:inline">Lịch sử</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Application Stage -->
+    <main class="relative z-10 flex-1 w-full max-w-md lg:max-w-6xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 flex flex-col">
+      <!-- Responsive Grid: Exact top-to-bottom mobile stack, balanced 2-column desktop stage -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 lg:gap-7 items-start">
+        <!-- [1] Controls Card: Mode + Personalization + Intention (Mobile Top / Desktop Left Top) -->
+        <section
+          aria-label="Thiết lập con số và bản mệnh"
+          class="lg:col-span-7 lg:col-start-1 royal-card gold-border-glow rounded-2xl p-3.5 sm:p-5 flex flex-col gap-3.5"
+        >
+          <!-- Segmented Control: 2 Số | 3 Số | 6 Số -->
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between text-xs text-[#D4AF37]/90 font-medium">
+              <span>Chế độ dãy số</span>
+              <span id="today-date-label" class="font-mono-num text-[11px] text-[#F3E5AB]/75"></span>
+            </div>
+            <div
+              role="group"
+              aria-label="Chọn số lượng chữ số"
+              class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#031611]/90 border border-[#D4AF37]/25"
+            >
+              <button
+                type="button"
+                data-mode="2"
+                class="mode-btn min-h-[42px] rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+              >
+                2 Số
+              </button>
+              <button
+                type="button"
+                data-mode="3"
+                class="mode-btn min-h-[42px] rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+              >
+                3 Số
+              </button>
+              <button
+                type="button"
+                data-mode="6"
+                class="mode-btn min-h-[42px] rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+              >
+                6 Số
+              </button>
+            </div>
+          </div>
+
+          <!-- Personalization (2 horizontal columns) -->
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+            <!-- Left Column: Birth Date DD/MM/YYYY -->
+            <div class="flex flex-col gap-1">
+              <label
+                for="birth-date-text"
+                class="text-[11px] sm:text-xs font-medium text-[#F3E5AB]/85 flex items-center justify-between gap-1"
+              >
+                <span>Ngày sinh</span>
+                <span class="text-[10px] text-[#D4AF37]/75 hidden sm:inline">Tuỳ chọn</span>
+              </label>
+              <div
+                class="relative flex items-center h-[44px] rounded-xl bg-[#031611]/90 border border-[#D4AF37]/30 focus-within:border-[#F3E5AB] transition-colors"
+              >
+                <input
+                  id="birth-date-text"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="10"
+                  placeholder="DD/MM/YYYY"
+                  autocomplete="bday"
+                  class="w-full h-full bg-transparent pl-2.5 sm:pl-3 pr-14 text-xs sm:text-sm text-[#FBF6E4] placeholder-[#F3E5AB]/35 font-mono-num focus:outline-none"
+                />
+                <button
+                  id="btn-clear-dob"
+                  type="button"
+                  class="hidden absolute right-9 w-6 h-6 rounded-full items-center justify-center text-[#F3E5AB]/60 hover:text-[#F3E5AB] hover:bg-white/10 text-xs cursor-pointer"
+                  aria-label="Xóa ngày sinh"
+                  title="Xóa ngày sinh"
+                >
+                  ✕
+                </button>
+                <label
+                  for="birth-date-native"
+                  class="absolute right-1 w-8 h-8 rounded-lg flex items-center justify-center text-[#D4AF37] hover:bg-[#D4AF37]/15 cursor-pointer"
+                  title="Chọn từ lịch"
+                  aria-label="Mở lịch chọn ngày sinh"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                </label>
+                <input
+                  id="birth-date-native"
+                  type="date"
+                  max="2026-12-31"
+                  min="1900-01-01"
+                  tabindex="-1"
+                  class="sr-only"
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
+
+            <!-- Right Column: Gender Nam / Nữ -->
+            <div class="flex flex-col gap-1">
+              <span class="text-[11px] sm:text-xs font-medium text-[#F3E5AB]/85">Giới tính</span>
+              <div
+                role="group"
+                aria-label="Chọn giới tính"
+                class="grid grid-cols-2 gap-1 p-1 h-[44px] rounded-xl bg-[#031611]/90 border border-[#D4AF37]/30"
+              >
+                <button
+                  type="button"
+                  data-gender="Nam"
+                  class="gender-btn rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+                >
+                  Nam
+                </button>
+                <button
+                  type="button"
+                  data-gender="Nữ"
+                  class="gender-btn rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+                >
+                  Nữ
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inline Validation Message for Birth Date -->
+          <p id="dob-error" class="hidden text-[11px] text-amber-300 leading-snug -mt-1.5"></p>
+
+          <!-- Intention Selection Row -->
+          <div class="flex flex-col gap-1.5">
+            <span class="text-[11px] sm:text-xs font-medium text-[#F3E5AB]/85">Chọn Ý niệm hôm nay</span>
+            <div role="group" aria-label="Chọn ý niệm" class="grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                data-intention="tai-loc"
+                class="intention-btn min-h-[44px] px-2 py-2 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+              >
+                <span aria-hidden="true">💰</span>
+                <span>Tài lộc</span>
+              </button>
+              <button
+                type="button"
+                data-intention="cong-viec"
+                class="intention-btn min-h-[44px] px-2 py-2 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+              >
+                <span aria-hidden="true">💼</span>
+                <span>Công việc</span>
+              </button>
+              <button
+                type="button"
+                data-intention="van-may"
+                class="intention-btn min-h-[44px] px-2 py-2 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+              >
+                <span aria-hidden="true">✨</span>
+                <span>Vận may</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- [2] 3D Mechanical Slot Machine Counter -->
+        <section
+          id="slot-machine-section"
+          aria-label="Khung quay số cơ khí 3D"
+          class="lg:col-span-7 lg:col-start-1 machine-chassis rounded-2xl p-3 sm:p-4 relative overflow-hidden"
+        >
+          <!-- Top Brass Plate with Sound Toggle -->
+          <div class="flex items-center justify-between gap-2 mb-2.5 px-1">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-[#D4AF37] shadow-[0_0_8px_#D4AF37]" aria-hidden="true"></span>
+              <span class="text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-[#F3E5AB]/90 truncate">
+                Trục Quay Cơ Khí Hoàng Gia
+              </span>
+            </div>
+
+            <!-- Quick Sound Toggle (Default ON) -->
+            <button
+              id="btn-sound-toggle"
+              type="button"
+              class="min-h-[34px] px-2.5 py-1 rounded-full border border-[#D4AF37]/40 bg-[#031611]/80 hover:border-[#F3E5AB]/70 text-[#F3E5AB] text-[11px] font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+              aria-pressed="true"
+              aria-label="Bật hoặc tắt âm thanh cơ khí"
+            >
+              <span id="sound-icon" aria-hidden="true">🔊</span>
+              <span id="sound-label">Âm thanh</span>
+            </button>
+          </div>
+
+          <!-- Mechanical Display Stage with Left & Right Rotating Gears -->
+          <div class="flex items-center justify-between gap-1.5 sm:gap-3">
+            <!-- Left Flanking Brass Gear -->
+            <div class="hidden min-[360px]:flex flex-col items-center justify-center shrink-0 w-6 sm:w-9 opacity-90" aria-hidden="true">
+              <svg viewBox="0 0 64 64" class="w-6 h-6 sm:w-8 sm:h-8 text-[#D4AF37] gear-cw" fill="none">
+                <path
+                  d="M28 4h8l2 7.2a21 21 0 0 1 5.6 2.3l6.4-3.8 5.6 5.6-3.8 6.4a21 21 0 0 1 2.3 5.6L60 28v8l-7.2 2a21 21 0 0 1-2.3 5.6l3.8 6.4-5.6 5.6-6.4-3.8a21 21 0 0 1-5.6 2.3L36 60h-8l-2-7.2a21 21 0 0 1-5.6-2.3l-6.4 3.8-5.6-5.6 3.8-6.4a21 21 0 0 1-2.3-5.6L4 36v-8l7.2-2a21 21 0 0 1 2.3-5.6l-3.8-6.4 5.6-5.6 6.4 3.8a21 21 0 0 1 5.6-2.3L28 4Z"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  fill="rgba(212,175,55,0.16)"
+                />
+                <circle cx="32" cy="32" r="10" stroke="#F3E5AB" stroke-width="2.2" />
+                <circle cx="32" cy="32" r="3.5" fill="#F3E5AB" />
+              </svg>
+            </div>
+
+            <!-- Dark Obsidian Recessed Bezel housing the Digit Reels -->
+            <div class="machine-bezel flex-1 rounded-xl p-2 sm:p-3.5 flex items-center justify-center">
+              <div
+                id="reels-container"
+                class="flex items-center justify-center gap-1.5 sm:gap-2.5 w-full"
+                aria-live="polite"
+                aria-label="Dãy số may mắn"
+              >
+                <!-- Reels dynamically rendered by JS for 2, 3, or 6 digits -->
+              </div>
+            </div>
+
+            <!-- Right Flanking Brass Gear -->
+            <div class="hidden min-[360px]:flex flex-col items-center justify-center shrink-0 w-6 sm:w-9 opacity-90" aria-hidden="true">
+              <svg viewBox="0 0 64 64" class="w-6 h-6 sm:w-8 sm:h-8 text-[#D4AF37] gear-ccw" fill="none">
+                <path
+                  d="M28 4h8l2 7.2a21 21 0 0 1 5.6 2.3l6.4-3.8 5.6 5.6-3.8 6.4a21 21 0 0 1 2.3 5.6L60 28v8l-7.2 2a21 21 0 0 1-2.3 5.6l3.8 6.4-5.6 5.6-6.4-3.8a21 21 0 0 1-5.6 2.3L36 60h-8l-2-7.2a21 21 0 0 1-5.6-2.3l-6.4 3.8-5.6-5.6 3.8-6.4a21 21 0 0 1-2.3-5.6L4 36v-8l7.2-2a21 21 0 0 1 2.3-5.6l-3.8-6.4 5.6-5.6 6.4 3.8a21 21 0 0 1 5.6-2.3L28 4Z"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  fill="rgba(212,175,55,0.16)"
+                />
+                <circle cx="32" cy="32" r="10" stroke="#F3E5AB" stroke-width="2.2" />
+                <circle cx="32" cy="32" r="3.5" fill="#F3E5AB" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Corner Decorative Gold Rivets -->
+          <div class="flex items-center justify-between mt-2 px-1 text-[10px] text-[#D4AF37]/70">
+            <span>◈ Cơ chế cuộn cơ khí</span>
+            <span id="machine-status-text">Sẵn sàng truyền năng lượng</span>
+          </div>
+        </section>
+
+        <!-- [3] Result & Prosperity Index Frame (Mobile: after slot machine; Desktop: Right Column) -->
+        <section
+          id="result-panel"
+          aria-label="Kết quả và chỉ số vượng khí"
+          class="hidden lg:flex lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 royal-card gold-border-glow rounded-2xl p-4 sm:p-5 flex-col gap-3.5"
+        >
+          <!-- Idle / Pre-Spin State (shown cleanly on Desktop before first spin; hidden on compact mobile until spin) -->
+          <div id="result-idle-state" class="hidden lg:flex flex-col gap-3 text-left py-2">
+            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#D4AF37]">
+              <span aria-hidden="true">✦</span>
+              <span>Luận giải vượng khí trong ngày</span>
+            </div>
+            <p class="text-sm text-[#FBF6E4]/85 leading-relaxed">
+              Chọn chế độ <strong class="text-[#F3E5AB]">2 Số, 3 Số hoặc 6 Số</strong> và ý niệm bạn mong cầu, sau đó
+              <strong class="text-[#F3E5AB]">nhấn giữ nút vân tay đủ 3 giây</strong> để khai mở con số may mắn.
+            </p>
+            <div class="border-t border-[#D4AF37]/20 pt-3 flex flex-col gap-2 text-xs text-[#F3E5AB]/75 leading-relaxed">
+              <p>
+                • <strong class="text-[#F3E5AB]">Có nhập Ngày sinh:</strong> Thuật toán định vị bản mệnh theo ngày hiện tại giúp kết quả đồng nhất suốt hôm nay.
+              </p>
+              <p>
+                • <strong class="text-[#F3E5AB]">Để trống Ngày sinh:</strong> Quay ngẫu nhiên 100% và tự động lưu vào mục Lịch sử trên máy.
+              </p>
+            </div>
+          </div>
+
+          <!-- Active Spin Result Content -->
+          <div id="result-active-state" class="hidden flex-col gap-3">
+            <!-- Prosperity Badge -->
+            <div
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#D4AF37]/20 via-[#F3E5AB]/20 to-[#D4AF37]/20 border border-[#D4AF37]/60 text-[#F3E5AB] text-xs sm:text-[13px] font-bold tracking-wide text-center"
+            >
+              <span id="prosperity-badge-text">🔥 CHỈ SỐ VƯỢNG KHÍ: 95% • ĐẠI CÁT</span>
+            </div>
+
+            <!-- Drawn Numbers Summary -->
+            <div class="flex items-center justify-between border-b border-[#D4AF37]/20 pb-2.5 gap-2">
+              <div class="flex flex-col">
+                <span class="text-[11px] text-[#F3E5AB]/70">Con số vừa khai mở</span>
+                <span id="result-number-display" class="font-mono-num text-2xl sm:text-3xl font-bold gold-text-gradient tracking-widest">
+                  888
+                </span>
+              </div>
+              <div class="text-right flex flex-col items-end">
+                <span id="result-intention-tag" class="text-xs font-semibold text-[#F3E5AB]">💰 Tài lộc</span>
+                <span id="result-mode-tag" class="text-[11px] text-[#D4AF37]/80">Chế độ 3 Số</span>
+              </div>
+            </div>
+
+            <!-- Deterministic Seed Notification (only when birth date provided) -->
+            <p
+              id="seeded-notice"
+              class="hidden text-xs font-medium text-emerald-200 bg-emerald-950/60 border border-emerald-400/30 rounded-lg px-3 py-2"
+            >
+              ✨ Con số năng lượng hôm nay của bạn đã được định vị
+            </p>
+
+            <!-- Uplifting 2-3 Sentence Interpretation -->
+            <p id="result-interpretation" class="text-sm text-[#FBF6E4]/95 leading-relaxed"></p>
+          </div>
+        </section>
+
+        <!-- [4] Primary Interactive Heart: Hold 3 Seconds Button (Thumb Zone) -->
+        <section
+          aria-label="Nút nhấn giữ 3 giây để quay"
+          class="lg:col-span-7 lg:col-start-1 flex flex-col items-center justify-center pt-1 pb-1 select-none"
+        >
+          <div class="relative flex items-center justify-center">
+            <!-- Outer SVG Progress Ring (0% -> 100%) -->
+            <svg
+              viewBox="0 0 144 144"
+              class="w-36 h-36 sm:w-40 sm:h-40 -rotate-90 pointer-events-none"
+              aria-hidden="true"
+            >
+              <circle
+                cx="72"
+                cy="72"
+                r="64"
+                stroke="rgba(212, 175, 55, 0.2)"
+                stroke-width="5"
+                fill="none"
+              />
+              <circle
+                id="hold-progress-ring"
+                cx="72"
+                cy="72"
+                r="64"
+                stroke="url(#goldRingGrad)"
+                stroke-width="6"
+                stroke-linecap="round"
+                fill="none"
+                stroke-dasharray="402.12"
+                stroke-dashoffset="402.12"
+              />
+              <defs>
+                <linearGradient id="goldRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F3E5AB" />
+                  <stop offset="50%" stop-color="#D4AF37" />
+                  <stop offset="100%" stop-color="#FFEBA8" />
+                </linearGradient>
+              </defs>
+            </svg>
+
+            <!-- Inner Interactive Circular Fingerprint Button -->
+            <button
+              id="btn-hold-spin"
+              type="button"
+              class="hold-core-idle absolute w-[114px] h-[114px] sm:w-[126px] sm:h-[126px] rounded-full border-2 border-[#D4AF37]/80 bg-gradient-to-b from-[#0E4438] via-[#072B23] to-[#041813] flex flex-col items-center justify-center gap-1 px-2 text-center cursor-pointer transition-transform duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F3E5AB] touch-none"
+              aria-label="Giữ 3 giây để quay số may mắn"
+            >
+              <!-- Glowing Gold Fingerprint SVG -->
+              <svg
+                viewBox="0 0 48 48"
+                class="w-9 h-9 sm:w-10 sm:h-10 text-[#F3E5AB] drop-shadow-[0_0_8px_rgba(212,175,55,0.65)] pointer-events-none"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M24 8c-7.5 0-13.5 5.6-13.5 13v2.5" stroke="#D4AF37" />
+                <path d="M37.5 23.5V21c0-3.2-1.1-6.1-3-8.4" stroke="#D4AF37" />
+                <path d="M15 26.5v-5.3c0-4.9 4-8.8 9-8.8s9 3.9 9 8.8v6.3" />
+                <path d="M19.5 34.5c0-4-.2-9-.2-13.3 0-2.5 2.1-4.6 4.7-4.6s4.7 2.1 4.7 4.6v9.8" />
+                <path d="M24 21v15.5" stroke="#F3E5AB" />
+                <path d="M14.5 32.5c.8 2.8 1.8 5 3.3 7" stroke="#D4AF37" />
+                <path d="M33 31.5c-.4 3-1.4 5.5-2.8 7.5" stroke="#D4AF37" />
+                <path d="M28.5 35.5c-.2 1.8-.8 3.4-1.5 4.7" />
+              </svg>
+              <span
+                id="hold-btn-label"
+                class="text-[10.5px] sm:text-[11px] font-bold leading-tight tracking-wide text-[#F3E5AB] uppercase pointer-events-none"
+              >
+                GIỮ 3 GIÂY<br />ĐỂ QUAY
+              </span>
+            </button>
+          </div>
+
+          <!-- Hold Guidance / Early Release Feedback -->
+          <p
+            id="hold-feedback"
+            role="status"
+            aria-live="polite"
+            class="mt-2 min-h-[20px] text-xs text-center font-medium text-[#F3E5AB]/80 transition-colors"
+          >
+            Chạm và giữ liên tục để truyền năng lượng
+          </p>
+        </section>
+
+        <!-- [5] Secondary Action: Download HD 9:16 Card + Quick History Preview (Desktop Right Bottom) -->
+        <section
+          aria-label="Tải thẻ xin vía HD và xem nhanh lịch sử"
+          class="lg:col-span-5 lg:col-start-8 lg:row-start-3 flex flex-col gap-3"
+        >
+          <button
+            id="btn-download-card"
+            type="button"
+            class="w-full min-h-[48px] px-4 py-3 rounded-xl gold-btn-gradient font-bold text-sm tracking-wide shadow-[0_10px_28px_-8px_rgba(212,175,55,0.5)] hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+          >
+            <span aria-hidden="true">⬇️</span>
+            <span>TẢI THẺ XIN VÍA (HD)</span>
+          </button>
+
+          <!-- Compact Desktop Recent History Preview -->
+          <div class="hidden lg:flex flex-col gap-2 royal-card gold-border-glow rounded-2xl p-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#D4AF37]">
+                Lịch sử gần đây
+              </span>
+              <button
+                id="btn-desktop-history"
+                type="button"
+                class="text-xs text-[#F3E5AB] hover:underline cursor-pointer"
+              >
+                Xem tất cả
+              </button>
+            </div>
+            <div id="desktop-history-preview" class="flex flex-col gap-1.5 text-xs text-[#F3E5AB]/75">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Compact Footer -->
+    <footer class="relative z-10 w-full border-t border-[#D4AF37]/15 py-3 px-4 text-center">
+      <p class="text-[11px] sm:text-xs text-[#F3E5AB]/65 tracking-wide">
+        Minh bạch • Ngẫu nhiên 100% • Giải trí tích cực
+      </p>
+    </footer>
+
+    <!-- Toast Notification Banner -->
+    <div
+      id="toast-banner"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200 px-4 py-2.5 rounded-full bg-[#072B23]/95 border border-[#D4AF37]/70 text-[#F3E5AB] text-xs font-medium shadow-2xl whitespace-nowrap"
+    ></div>
+
+    <!-- Modal 1: Pin to Home Screen (📌 Ghim ra màn hình chính) -->
+    <div
+      id="modal-pin"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-pin-title"
+    >
+      <div class="royal-card gold-border-glow rounded-2xl w-full max-w-md p-5 sm:p-6 flex flex-col gap-4 relative">
+        <div class="flex items-center justify-between gap-3">
+          <h2 id="modal-pin-title" class="font-display text-xl font-bold gold-text-gradient">
+            📌 Ghim ra màn hình chính
+          </h2>
+          <button
+            type="button"
+            data-close-modal="modal-pin"
+            class="min-h-[40px] min-w-[40px] rounded-full border border-[#D4AF37]/30 hover:bg-white/10 text-[#F3E5AB] flex items-center justify-center cursor-pointer"
+            aria-label="Đóng hướng dẫn"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-3 text-sm text-[#FBF6E4]/90">
+          <div class="rounded-xl bg-[#041914]/80 border border-[#D4AF37]/25 p-3.5 flex gap-3 items-start">
+            <span
+              class="w-6 h-6 rounded-full gold-btn-gradient text-xs font-bold flex items-center justify-center shrink-0 mt-0.5"
+            >
+              1
+            </span>
+            <div>
+              <p class="font-semibold text-[#F3E5AB]">Mở bảng tùy chọn trình duyệt</p>
+              <p class="text-xs text-[#F3E5AB]/75 mt-1 leading-relaxed">
+                Trên <strong>iPhone (Safari)</strong>: bấm biểu tượng <strong>Chia sẻ (⎙)</strong> ở thanh dưới.<br />
+                Trên <strong>Android (Chrome)</strong>: bấm biểu tượng <strong>3 chấm (⋮)</strong> ở góc trên phải.
+              </p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#041914]/80 border border-[#D4AF37]/25 p-3.5 flex gap-3 items-start">
+            <span
+              class="w-6 h-6 rounded-full gold-btn-gradient text-xs font-bold flex items-center justify-center shrink-0 mt-0.5"
+            >
+              2
+            </span>
+            <div>
+              <p class="font-semibold text-[#F3E5AB]">Chọn "Thêm vào màn hình chính"</p>
+              <p class="text-xs text-[#F3E5AB]/75 mt-1 leading-relaxed">
+                Cuộn xuống và chọn <strong>Thêm vào màn hình chính</strong> (Add to Home Screen), sau đó bấm
+                <strong>Thêm</strong> để mở nhanh chỉ với 1 chạm mỗi ngày.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Green Safety Commitment Box -->
+        <div
+          class="rounded-xl bg-emerald-950/90 border border-emerald-400/50 p-3.5 text-xs text-emerald-100 leading-relaxed"
+        >
+          🛡️ <strong>An toàn 100%:</strong> Thao tác này chỉ tạo lối tắt truy cập nhanh trên trình duyệt, hoàn toàn
+          không tải tệp tin lạ và không chiếm dung lượng điện thoại.
+        </div>
+
+        <button
+          type="button"
+          data-close-modal="modal-pin"
+          class="w-full min-h-[44px] rounded-xl gold-btn-gradient font-bold text-sm cursor-pointer"
+        >
+          Đã hiểu
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal 2: History (Lịch sử) -->
+    <div
+      id="modal-history"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-history-title"
+    >
+      <div
+        class="royal-card gold-border-glow rounded-2xl w-full max-w-md max-h-[84vh] p-5 sm:p-6 flex flex-col gap-3.5 relative"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <h2 id="modal-history-title" class="font-display text-xl font-bold gold-text-gradient">
+            Lịch sử quay số
+          </h2>
+          <button
+            type="button"
+            data-close-modal="modal-history"
+            class="min-h-[40px] min-w-[40px] rounded-full border border-[#D4AF37]/30 hover:bg-white/10 text-[#F3E5AB] flex items-center justify-center cursor-pointer"
+            aria-label="Đóng lịch sử"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div id="history-list" class="royal-scroll flex-1 overflow-y-auto flex flex-col gap-2.5 pr-1">
+          <!-- Populated dynamically from LocalStorage -->
+        </div>
+
+        <div id="history-actions" class="flex items-center justify-between gap-2 pt-2 border-t border-[#D4AF37]/20">
+          <button
+            id="btn-clear-history"
+            type="button"
+            class="min-h-[40px] px-3 rounded-lg border border-red-400/40 text-red-200 hover:bg-red-950/50 text-xs font-medium cursor-pointer transition-colors"
+          >
+            Xóa lịch sử
+          </button>
+          <button
+            type="button"
+            data-close-modal="modal-history"
+            class="min-h-[40px] px-5 rounded-lg gold-btn-gradient text-xs font-bold cursor-pointer"
+          >
+            Đóng
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal 3: HD Card Preview (Hiển thị trực tiếp thẻ vừa tạo) -->
+    <div
+      id="modal-card-preview"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-card-title"
+    >
+      <div
+        class="royal-card gold-border-glow rounded-2xl w-full max-w-sm max-h-[92vh] p-4 sm:p-5 flex flex-col gap-3 relative"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <h2 id="modal-card-title" class="font-display text-lg sm:text-xl font-bold gold-text-gradient">
+            Thẻ Xin Vía HD
+          </h2>
+          <button
+            type="button"
+            data-close-modal="modal-card-preview"
+            class="min-h-[40px] min-w-[40px] rounded-full border border-[#D4AF37]/30 hover:bg-white/10 text-[#F3E5AB] flex items-center justify-center cursor-pointer"
+            aria-label="Đóng xem trước thẻ"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="flex items-center justify-center overflow-hidden rounded-xl bg-[#031611]/70 p-2 border border-[#D4AF37]/25">
+          <img
+            id="card-preview-img"
+            src=""
+            alt="Thẻ xin vía Con Số May Mắn HD"
+            class="w-auto max-w-full max-h-[56vh] rounded-lg border border-[#D4AF37]/45 shadow-2xl object-contain select-auto"
+          />
+        </div>
+
+        <p class="text-xs text-center text-[#F3E5AB]/85 leading-relaxed px-1">
+          Nếu ảnh chưa tự tải về, hãy nhấn giữ vào ảnh (hoặc chuột phải) để Lưu về máy
+        </p>
+
+        <button
+          type="button"
+          data-close-modal="modal-card-preview"
+          class="w-full min-h-[44px] rounded-xl gold-btn-gradient font-bold text-sm cursor-pointer"
+        >
+          Đóng
+        </button>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        'use strict';
+
+        // =====================================================================
+        // 1. CONSTANTS & READING LIBRARY
+        // =====================================================================
+        const STORAGE_KEY = 'con_so_may_man_history_v1';
+        const HOLD_DURATION_MS = 3000;
+        const RING_CIRCUMFERENCE = 2 * Math.PI * 64; // 402.1238
+
+        const INTENTION_META = {
+          'tai-loc': {
+            label: 'Tài lộc',
+            icon: '💰',
+            readings: [
+              'Dòng chảy tài chính hôm nay mở ra nhiều tín hiệu khởi sắc bất ngờ. Hãy mạnh dạn nắm bắt cơ hội đầu tư nhỏ hoặc lời mời hợp tác giá trị.',
+              'Vượng khí tụ về giúp các kế hoạch thu nhập và giao dịch của bạn diễn ra hanh thông. Sự quyết đoán kết hợp bình tĩnh sẽ nhân đôi thành quả.',
+              'Cát khí nâng đỡ mang đến lộc nhỏ bất ngờ hoặc tin vui về tiền bạc trong ngày. Giữ tâm thế rộng mở để đón nhận trọn vẹn nguồn năng lượng thịnh vượng.',
+              'Nguồn lực tài chính đang dần ổn định và sinh sôi bền vững theo đúng nhịp bạn kỳ vọng. Một quyết định khéo léo hôm nay sẽ tạo nền tảng vững vàng cho cả tuần.'
+            ]
+          },
+          'cong-viec': {
+            label: 'Công việc',
+            icon: '💼',
+            readings: [
+              'Trí tuệ minh mẫn và phong thái tự tin giúp bạn giải quyết gọn gàng mọi đầu việc quan trọng. Đây là thời điểm lý tưởng để đề xuất ý tưởng mới với cấp trên hoặc đối tác.',
+              'Quý nhân đồng hành giúp công việc tiến triển suôn sẻ hơn mong đợi. Sự tỉ mỉ và tinh thần cầu tiến của bạn sẽ ghi dấu ấn rõ nét hôm nay.',
+              'Năng lượng tập trung đạt đỉnh cao giúp bạn tháo gỡ nút thắt tồn đọng lâu ngày. Đừng ngại chủ động kết nối, câu trả lời tích cực đang chờ phía trước.',
+              'Mọi nỗ lực bền bỉ thời gian qua bắt đầu kết trái ngọt trong ngày hôm nay. Hãy giữ vững nhịp độ làm việc ổn định và tin tưởng vào năng lực bản thân.'
+            ]
+          },
+          'van-may': {
+            label: 'Vận may',
+            icon: '✨',
+            readings: [
+              'Hào quang cát lành bao quanh giúp mọi bước đi của bạn hôm nay đều gặp thuận lợi tự nhiên. Một cuộc gặp gỡ tình cờ có thể mở ra niềm vui đáng nhớ.',
+              'Trực giác hôm nay đặc biệt nhạy bén, dẫn lối bạn đến những lựa chọn đúng đắn nhất. Hãy mỉm cười đón nhận những điều bất ngờ dịu dàng từ cuộc sống.',
+              'Khí vận hanh thông giúp tâm trí nhẹ nhàng, thu hút nhiều tin vui từ gia đình và bạn bè. Năng lượng tích cực bạn lan tỏa sẽ quay trở lại gấp bội.',
+              'Hôm nay là ngày thuận lợi để khởi đầu một thói quen tốt hoặc thử sức với điều mới mẻ. Mọi sự an yên và suôn sẻ đang đứng về phía bạn.'
+            ]
+          }
+        };
+
+        // =====================================================================
+        // 2. APPLICATION STATE
+        // =====================================================================
+        const state = {
+          mode: 3, // 2 | 3 | 6
+          birthDate: '', // DD/MM/YYYY
+          gender: 'Nam', // 'Nam' | 'Nữ'
+          intention: 'tai-loc', // 'tai-loc' | 'cong-viec' | 'van-may'
+          soundEnabled: true,
+          isHolding: false,
+          isSpinning: false,
+          lastResult: null, // { digits, prosperity, intention, intentionLabel, mode, isSeeded, birthDate, gender, message, dateDisplay, timestamp }
+          confirmClearHistory: false
+        };
+
+        // =====================================================================
+        // 3. DOM REFERENCES
+        // =====================================================================
+        const el = {
+          todayLabel: document.getElementById('today-date-label'),
+          modeBtns: document.querySelectorAll('.mode-btn'),
+          genderBtns: document.querySelectorAll('.gender-btn'),
+          intentionBtns: document.querySelectorAll('.intention-btn'),
+          dobInput: document.getElementById('birth-date-text'),
+          dobNative: document.getElementById('birth-date-native'),
+          dobClearBtn: document.getElementById('btn-clear-dob'),
+          dobError: document.getElementById('dob-error'),
+          slotSection: document.getElementById('slot-machine-section'),
+          reelsContainer: document.getElementById('reels-container'),
+          machineStatus: document.getElementById('machine-status-text'),
+          soundToggleBtn: document.getElementById('btn-sound-toggle'),
+          soundIcon: document.getElementById('sound-icon'),
+          soundLabel: document.getElementById('sound-label'),
+          holdBtn: document.getElementById('btn-hold-spin'),
+          holdRing: document.getElementById('hold-progress-ring'),
+          holdLabel: document.getElementById('hold-btn-label'),
+          holdFeedback: document.getElementById('hold-feedback'),
+          resultIdle: document.getElementById('result-idle-state'),
+          resultActive: document.getElementById('result-active-state'),
+          prosperityBadge: document.getElementById('prosperity-badge-text'),
+          resultNumber: document.getElementById('result-number-display'),
+          resultIntentionTag: document.getElementById('result-intention-tag'),
+          resultModeTag: document.getElementById('result-mode-tag'),
+          seededNotice: document.getElementById('seeded-notice'),
+          resultInterpretation: document.getElementById('result-interpretation'),
+          downloadCardBtn: document.getElementById('btn-download-card'),
+          pinBtn: document.getElementById('btn-pin-home'),
+          historyBtn: document.getElementById('btn-open-history'),
+          desktopHistoryBtn: document.getElementById('btn-desktop-history'),
+          desktopHistoryPreview: document.getElementById('desktop-history-preview'),
+          historyList: document.getElementById('history-list'),
+          clearHistoryBtn: document.getElementById('btn-clear-history'),
+          toast: document.getElementById('toast-banner'),
+          modalPin: document.getElementById('modal-pin'),
+          modalHistory: document.getElementById('modal-history'),
+          modalCardPreview: document.getElementById('modal-card-preview'),
+          cardPreviewImg: document.getElementById('card-preview-img')
+        };
+
+        // =====================================================================
+        // 4. DATE UTILITIES
+        // =====================================================================
+        function getTodayParts() {
+          const now = new Date();
+          const dd = String(now.getDate()).padStart(2, '0');
+          const mm = String(now.getMonth() + 1).padStart(2, '0');
+          const yyyy = String(now.getFullYear());
+          return {
+            display: `${dd}/${mm}/${yyyy}`,
+            iso: `${yyyy}-${mm}-${dd}`,
+            compact: `${yyyy}${mm}${dd}`
+          };
+        }
+
+        function isValidDDMMYYYY(str) {
+          if (!/^\d{2}\/\d{2}\/\d{4}$/.test(str)) return false;
+          const [d, m, y] = str.split('/').map(Number);
+          if (y < 1900 || y > 2026 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+          const dt = new Date(y, m - 1, d);
+          return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+        }
+
+        function formatMaskedDate(raw) {
+          const digits = raw.replace(/\D/g, '').slice(0, 8);
+          let out = '';
+          if (digits.length > 0) out += digits.slice(0, 2);
+          if (digits.length >= 3) out += '/' + digits.slice(2, 4);
+          if (digits.length >= 5) out += '/' + digits.slice(4, 8);
+          return out;
+        }
+
+        // =====================================================================
+        // 5. WEB AUDIO API SYNTHESIZER (NO EXTERNAL FILES)
+        // =====================================================================
+        const SoundEngine = (() => {
+          let ctx = null;
+
+          function ensureContext() {
+            if (!state.soundEnabled) return null;
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!ctx) {
+              ctx = new AudioCtx();
+            }
+            if (ctx.state === 'suspended') {
+              ctx.resume().catch(() => {});
+            }
+            return ctx;
+          }
+
+          function playHoldPulse(progress) {
+            const ac = ensureContext();
+            if (!ac) return;
+            const now = ac.currentTime;
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = 'sine';
+            const freq = 280 + progress * 380;
+            osc.frequency.setValueAtTime(freq, now);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.12, now + 0.08);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.045, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.09);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(now);
+            osc.stop(now + 0.095);
+          }
+
+          function playHoldCancel() {
+            const ac = ensureContext();
+            if (!ac) return;
+            const now = ac.currentTime;
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(300, now);
+            osc.frequency.exponentialRampToValueAtTime(160, now + 0.14);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(now);
+            osc.stop(now + 0.16);
+          }
+
+          function playMechanicalTick() {
+            const ac = ensureContext();
+            if (!ac) return;
+            const now = ac.currentTime;
+
+            // Crisp mechanical ratchet click
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(1050 + Math.random() * 240, now);
+            osc.frequency.exponentialRampToValueAtTime(240, now + 0.025);
+
+            gain.gain.setValueAtTime(0.055, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(now);
+            osc.stop(now + 0.03);
+          }
+
+          function playReelLockChime(index) {
+            const ac = ensureContext();
+            if (!ac) return;
+            const now = ac.currentTime;
+
+            // Mechanical clunk
+            const clickOsc = ac.createOscillator();
+            const clickGain = ac.createGain();
+            clickOsc.type = 'square';
+            clickOsc.frequency.setValueAtTime(220, now);
+            clickOsc.frequency.exponentialRampToValueAtTime(80, now + 0.045);
+            clickGain.gain.setValueAtTime(0.05, now);
+            clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+            clickOsc.connect(clickGain);
+            clickGain.connect(ac.destination);
+            clickOsc.start(now);
+            clickOsc.stop(now + 0.055);
+
+            // Clear metallic "tinh!" chime
+            const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+            const note = scale[index % scale.length];
+
+            const chime = ac.createOscillator();
+            const chimeGain = ac.createGain();
+            chime.type = 'sine';
+            chime.frequency.setValueAtTime(note, now);
+
+            const overtone = ac.createOscillator();
+            const overGain = ac.createGain();
+            overtone.type = 'sine';
+            overtone.frequency.setValueAtTime(note * 2, now);
+
+            chimeGain.gain.setValueAtTime(0.001, now);
+            chimeGain.gain.linearRampToValueAtTime(0.11, now + 0.01);
+            chimeGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.42);
+
+            overGain.gain.setValueAtTime(0.001, now);
+            overGain.gain.linearRampToValueAtTime(0.035, now + 0.008);
+            overGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.24);
+
+            chime.connect(chimeGain);
+            chimeGain.connect(ac.destination);
+            overtone.connect(overGain);
+            overGain.connect(ac.destination);
+
+            chime.start(now);
+            chime.stop(now + 0.44);
+            overtone.start(now);
+            overtone.stop(now + 0.26);
+          }
+
+          function playVictoryChord() {
+            const ac = ensureContext();
+            if (!ac) return;
+            const now = ac.currentTime;
+            const chord = [523.25, 659.25, 783.99, 1046.5];
+            chord.forEach((freq, idx) => {
+              const osc = ac.createOscillator();
+              const gain = ac.createGain();
+              osc.type = 'sine';
+              const startAt = now + idx * 0.045;
+              osc.frequency.setValueAtTime(freq, startAt);
+              gain.gain.setValueAtTime(0.001, startAt);
+              gain.gain.linearRampToValueAtTime(0.055, startAt + 0.025);
+              gain.gain.exponentialRampToValueAtTime(0.0008, startAt + 0.7);
+              osc.connect(gain);
+              gain.connect(ac.destination);
+              osc.start(startAt);
+              osc.stop(startAt + 0.72);
+            });
+          }
+
+          return {
+            ensureContext,
+            playHoldPulse,
+            playHoldCancel,
+            playMechanicalTick,
+            playReelLockChime,
+            playVictoryChord
+          };
+        })();
+
+        // =====================================================================
+        // 6. DETERMINISTIC DAILY SEED & CRYPTO RANDOM GENERATOR
+        // =====================================================================
+        function fnv1aHash(str) {
+          let h = 2166136261;
+          for (let i = 0; i < str.length; i++) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+          }
+          return h >>> 0;
+        }
+
+        function createMulberry32(seed) {
+          let a = seed >>> 0;
+          return function () {
+            a |= 0;
+            a = (a + 0x6d2b79f5) | 0;
+            let t = Math.imul(a ^ (a >>> 15), 1 | a);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+
+        function secureRandomFloat() {
+          if (window.crypto && window.crypto.getRandomValues) {
+            const arr = new Uint32Array(1);
+            window.crypto.getRandomValues(arr);
+            return arr[0] / 4294967296;
+          }
+          return Math.random();
+        }
+
+        function generateDrawResult() {
+          const today = getTodayParts();
+          const hasBirthDate = state.birthDate.trim().length > 0;
+          const isSeeded = hasBirthDate && isValidDDMMYYYY(state.birthDate.trim());
+
+          let nextFloat = secureRandomFloat;
+          if (isSeeded) {
+            const seedString = `${state.birthDate.trim()}|${state.gender}|${state.intention}|${state.mode}|${today.iso}`;
+            const hash = fnv1aHash(seedString);
+            nextFloat = createMulberry32(hash);
+          }
+
+          let digits = '';
+          for (let i = 0; i < state.mode; i++) {
+            digits += Math.floor(nextFloat() * 10).toString();
+          }
+
+          // Prosperity index between 88 and 99
+          const prosperity = 88 + Math.floor(nextFloat() * 12);
+
+          const meta = INTENTION_META[state.intention];
+          const readingIndex = Math.floor(nextFloat() * meta.readings.length);
+          const readingText = meta.readings[readingIndex];
+
+          const digitSum = digits.split('').reduce((acc, ch) => acc + Number(ch), 0);
+          const harmonyPhrase =
+            digitSum % 2 === 0
+              ? `Bộ số ${digits} mang trường năng lượng cân bằng âm dương, trợ lực mạnh mẽ cho phương diện ${meta.label.toLowerCase()}.`
+              : `Bộ số ${digits} mang xung lực bứt phá, khơi thông cát khí cho hành trình ${meta.label.toLowerCase()} hôm nay.`;
+
+          return {
+            id: `${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+            timestamp: Date.now(),
+            dateDisplay: today.display,
+            dateCompact: today.compact,
+            mode: state.mode,
+            digits,
+            prosperity,
+            intention: state.intention,
+            intentionLabel: meta.label,
+            intentionIcon: meta.icon,
+            isSeeded,
+            birthDate: isSeeded ? state.birthDate.trim() : '',
+            gender: state.gender,
+            message: `${harmonyPhrase} ${readingText}`
+          };
+        }
+
+        // =====================================================================
+        // 7. LOCALSTORAGE HISTORY MANAGEMENT
+        // =====================================================================
+        function loadHistory() {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return [];
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch {
+            return [];
+          }
+        }
+
+        function saveHistoryItem(entry) {
+          try {
+            const list = loadHistory();
+            list.unshift(entry);
+            const trimmed = list.slice(0, 50);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
+          } catch {
+            // Ignore storage quota issues gracefully
+          }
+        }
+
+        function renderHistory() {
+          const items = loadHistory();
+
+          // Desktop compact preview (top 3)
+          if (el.desktopHistoryPreview) {
+            if (items.length === 0) {
+              el.desktopHistoryPreview.innerHTML =
+                '<p class="text-[#F3E5AB]/55 py-1">Chưa có lượt quay nào được lưu trên thiết bị.</p>';
+            } else {
+              el.desktopHistoryPreview.innerHTML = items
+                .slice(0, 3)
+                .map(
+                  (item) => `
+                  <div class="flex items-center justify-between py-1.5 border-b border-[#D4AF37]/15 last:border-b-0">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span aria-hidden="true">${item.intentionIcon || '✨'}</span>
+                      <span class="truncate text-[#FBF6E4]/85">${item.dateDisplay} · ${item.intentionLabel}</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="font-mono-num font-bold text-[#F3E5AB] tracking-wider">${item.digits}</span>
+                      <span class="text-[11px] text-emerald-300/90 font-mono-num">${item.prosperity}%</span>
+                    </div>
+                  </div>
+                `
+                )
+                .join('');
+            }
+          }
+
+          // Full Modal History List
+          if (items.length === 0) {
+            el.historyList.innerHTML = `
+              <div class="py-10 text-center flex flex-col items-center gap-2 text-[#F3E5AB]/60">
+                <span class="text-2xl" aria-hidden="true">🕰️</span>
+                <p class="text-sm font-medium text-[#F3E5AB]/85">Chưa có lịch sử quay số</p>
+                <p class="text-xs max-w-[260px]">
+                  Hãy nhấn giữ nút vân tay 3 giây để quay con số đầu tiên của bạn.
+                </p>
+              </div>
+            `;
+            el.clearHistoryBtn.classList.add('hidden');
+          } else {
+            el.clearHistoryBtn.classList.remove('hidden');
+            el.historyList.innerHTML = items
+              .map((item) => {
+                const timeStr = new Date(item.timestamp).toLocaleTimeString('vi-VN', {
+                  hour: '2-digit',
+                  minute: '2-digit'
+                });
+                const sourceTag = item.isSeeded ? 'Định vị bản mệnh' : 'Ngẫu nhiên';
+                return `
+                  <article class="rounded-xl bg-[#041914]/85 border border-[#D4AF37]/25 p-3 flex items-center justify-between gap-3">
+                    <div class="flex flex-col gap-0.5 min-w-0">
+                      <div class="flex items-center gap-1.5 text-xs font-semibold text-[#F3E5AB]">
+                        <span aria-hidden="true">${item.intentionIcon || '✨'}</span>
+                        <span>${item.intentionLabel}</span>
+                        <span class="text-[#D4AF37]/50">·</span>
+                        <span class="text-[#F3E5AB]/75 font-normal">${item.mode} Số</span>
+                      </div>
+                      <div class="text-[11px] text-[#F3E5AB]/65 font-mono-num truncate">
+                        ${item.dateDisplay} ${timeStr} · ${sourceTag}
+                      </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <div class="font-mono-num text-lg font-bold gold-text-gradient tracking-widest">
+                        ${item.digits}
+                      </div>
+                      <div class="text-[11px] font-semibold text-emerald-300 font-mono-num">
+                        Vượng khí ${item.prosperity}%
+                      </div>
+                    </div>
+                  </article>
+                `;
+              })
+              .join('');
+          }
+        }
+
+        // =====================================================================
+        // 8. 3D MECHANICAL REELS RENDERING & ANIMATION
+        // =====================================================================
+        function getReelDimensions(mode) {
+          if (mode === 6) {
+            return {
+              widthClass: 'w-9 h-16 sm:w-14 sm:h-22 rounded-lg',
+              fontClass: 'text-2xl sm:text-4xl',
+              heightPxMobile: 64,
+              heightPxDesktop: 88
+            };
+          }
+          return {
+            widthClass: 'w-16 h-24 sm:w-20 sm:h-28 rounded-xl',
+            fontClass: 'text-4xl sm:text-5xl',
+            heightPxMobile: 96,
+            heightPxDesktop: 112
+          };
+        }
+
+        function buildReels(initialDigits) {
+          const count = state.mode;
+          const dims = getReelDimensions(count);
+          const displayChars =
+            initialDigits && initialDigits.length === count ? initialDigits.split('') : Array(count).fill('8');
+
+          el.reelsContainer.innerHTML = '';
+          displayChars.forEach((digit) => {
+            const win = document.createElement('div');
+            win.className = `reel-window ${dims.widthClass}`;
+
+            const strip = document.createElement('div');
+            strip.className = 'reel-strip';
+            strip.dataset.current = digit;
+
+            const cell = document.createElement('div');
+            cell.className = `reel-digit font-mono-num font-bold ${dims.fontClass}`;
+            cell.style.height = '100%';
+            cell.textContent = digit;
+            strip.style.height = '100%';
+
+            strip.appendChild(cell);
+            win.appendChild(strip);
+            el.reelsContainer.appendChild(win);
+          });
+        }
+
+        function animateMechanicalSpin(result) {
+          state.isSpinning = true;
+          updateControlLock(true);
+          el.slotSection.classList.remove('machine-charging');
+          el.slotSection.classList.add('machine-spinning');
+          el.machineStatus.textContent = 'Đang quay trục cơ khí...';
+
+          const count = state.mode;
+          const dims = getReelDimensions(count);
+          const isDesktop = window.innerWidth >= 640;
+          const cellHeight = isDesktop ? dims.heightPxDesktop : dims.heightPxMobile;
+
+          const windows = Array.from(el.reelsContainer.querySelectorAll('.reel-window'));
+          const targetDigits = result.digits.split('');
+
+          // Prepare long vertical digit strips for each reel
+          windows.forEach((win, idx) => {
+            win.classList.remove('locked');
+            const strip = win.querySelector('.reel-strip');
+            const startDigit = Number(strip.dataset.current || '8');
+            const endDigit = Number(targetDigits[idx]);
+
+            const cycles = 3 + idx; // later reels spin more cycles for staggered stop
+            const sequence = [startDigit];
+            for (let c = 0; c < cycles; c++) {
+              for (let d = 0; d < 10; d++) {
+                sequence.push((startDigit + d + 1 + c * 3) % 10);
+              }
+            }
+            // Add extra approach digits before final locked digit
+            sequence.push((endDigit + 8) % 10);
+            sequence.push((endDigit + 9) % 10);
+            sequence.push(endDigit);
+
+            strip.innerHTML = '';
+            strip.style.height = 'auto';
+            strip.style.transition = 'none';
+            strip.style.transform = 'translateY(0px)';
+
+            sequence.forEach((num) => {
+              const cell = document.createElement('div');
+              cell.className = `reel-digit font-mono-num font-bold ${dims.fontClass}`;
+              cell.style.height = `${cellHeight}px`;
+              cell.textContent = String(num);
+              strip.appendChild(cell);
+            });
+
+            strip.dataset.targetOffset = String((sequence.length - 1) * cellHeight);
+            strip.dataset.current = String(endDigit);
+          });
+
+          // Force layout reflow before triggering CSS GPU transforms
+          void el.reelsContainer.offsetHeight;
+
+          // Schedule mechanical tick sounds with gradual deceleration
+          let tickTimer = null;
+          let tickDelay = 65;
+          const maxDuration = 1600 + (count - 1) * 340;
+          const spinStart = performance.now();
+
+          function scheduleNextTick() {
+            const elapsed = performance.now() - spinStart;
+            if (elapsed >= maxDuration - 120 || !state.isSpinning) return;
+            SoundEngine.playMechanicalTick();
+            const ratio = elapsed / maxDuration;
+            tickDelay = 65 + ratio * ratio * 150;
+            tickTimer = setTimeout(scheduleNextTick, tickDelay);
+          }
+          scheduleNextTick();
+
+          let lockedCount = 0;
+          windows.forEach((win, idx) => {
+            const strip = win.querySelector('.reel-strip');
+            const offset = Number(strip.dataset.targetOffset);
+            const duration = 1450 + idx * 340;
+
+            requestAnimationFrame(() => {
+              strip.style.transition = `transform ${duration}ms cubic-bezier(0.11, 0.88, 0.24, 1)`;
+              strip.style.transform = `translateY(-${offset}px)`;
+            });
+
+            setTimeout(() => {
+              win.classList.add('locked');
+              SoundEngine.playReelLockChime(idx);
+              if (navigator.vibrate) {
+                navigator.vibrate(18);
+              }
+              lockedCount++;
+              if (lockedCount === count) {
+                if (tickTimer) clearTimeout(tickTimer);
+                finishSpin(result);
+              }
+            }, duration + 30);
+          });
+        }
+
+        function finishSpin(result) {
+          state.isSpinning = false;
+          state.lastResult = result;
+          updateControlLock(false);
+
+          el.slotSection.classList.remove('machine-spinning');
+          el.machineStatus.textContent = result.isSeeded
+            ? 'Đã định vị bản mệnh trong ngày'
+            : 'Đã hoàn tất lượt quay ngẫu nhiên';
+
+          // Normalize strip DOM back to clean single-cell state matching container height
+          const windows = Array.from(el.reelsContainer.querySelectorAll('.reel-window'));
+          windows.forEach((win, idx) => {
+            const strip = win.querySelector('.reel-strip');
+            const finalDigit = result.digits[idx];
+            const cellClass = strip.firstElementChild ? strip.firstElementChild.className : 'reel-digit font-mono-num font-bold text-4xl';
+            strip.style.transition = 'none';
+            strip.style.transform = 'translateY(0px)';
+            strip.style.height = '100%';
+            strip.innerHTML = `<div class="${cellClass}" style="height:100%">${finalDigit}</div>`;
+            strip.dataset.current = finalDigit;
+          });
+
+          SoundEngine.playVictoryChord();
+          if (navigator.vibrate) {
+            navigator.vibrate([35, 45, 55]);
+          }
+
+          renderResult(result);
+          saveHistoryItem(result);
+          renderHistory();
+          el.holdFeedback.textContent = 'Giữ lại 3 giây nếu bạn muốn quay lượt mới';
+        }
+
+        function renderResult(result) {
+          el.resultIdle.classList.add('hidden');
+          el.resultIdle.classList.remove('lg:flex');
+          document.getElementById('result-panel').classList.remove('hidden');
+          document.getElementById('result-panel').classList.add('flex');
+          el.resultActive.classList.remove('hidden');
+          el.resultActive.classList.add('flex');
+
+          el.prosperityBadge.textContent = `🔥 CHỈ SỐ VƯỢNG KHÍ: ${result.prosperity}% • ĐẠI CÁT`;
+          el.resultNumber.textContent = result.digits;
+          el.resultIntentionTag.textContent = `${result.intentionIcon} ${result.intentionLabel}`;
+          el.resultModeTag.textContent = `Chế độ ${result.mode} Số`;
+          el.resultInterpretation.textContent = result.message;
+
+          if (result.isSeeded) {
+            el.seededNotice.classList.remove('hidden');
+          } else {
+            el.seededNotice.classList.add('hidden');
+          }
+
+          el.downloadCardBtn.disabled = false;
+        }
+
+        // =====================================================================
+        // 9. HOLD 3 SECONDS TO SPIN CONTROLLER
+        // =====================================================================
+        let holdRafId = null;
+        let holdStartTime = 0;
+        let lastPulseStep = -1;
+
+        function setHoldRingProgress(progress) {
+          const clamped = Math.max(0, Math.min(1, progress));
+          const offset = RING_CIRCUMFERENCE * (1 - clamped);
+          el.holdRing.style.strokeDashoffset = String(offset);
+        }
+
+        function startHold(evt) {
+          if (evt && evt.type === 'pointerdown' && evt.button !== 0 && evt.pointerType === 'mouse') return;
+          if (state.isSpinning || state.isHolding) return;
+
+          // Validate birth date if user partially entered one
+          const rawDob = el.dobInput.value.trim();
+          if (rawDob.length > 0 && !isValidDDMMYYYY(rawDob)) {
+            el.dobError.textContent =
+              'Vui lòng nhập ngày sinh hợp lệ (DD/MM/YYYY) hoặc xóa trống để quay ngẫu nhiên.';
+            el.dobError.classList.remove('hidden');
+            showToast('Ngày sinh chưa đúng định dạng DD/MM/YYYY');
+            return;
+          }
+          el.dobError.classList.add('hidden');
+
+          SoundEngine.ensureContext();
+          state.isHolding = true;
+          holdStartTime = performance.now();
+          lastPulseStep = -1;
+
+          el.holdBtn.classList.remove('hold-core-idle');
+          el.holdBtn.classList.add('hold-core-charging');
+          el.slotSection.classList.add('machine-charging');
+          el.machineStatus.textContent = 'Đang nạp năng lượng bản mệnh...';
+          el.holdFeedback.classList.remove('text-amber-300');
+          el.holdFeedback.classList.add('text-[#F3E5AB]');
+
+          if (navigator.vibrate) {
+            navigator.vibrate(20);
+          }
+
+          function step(now) {
+            if (!state.isHolding) return;
+            const elapsed = now - holdStartTime;
+            const progress = Math.min(1, elapsed / HOLD_DURATION_MS);
+            setHoldRingProgress(progress);
+
+            const percent = Math.round(progress * 100);
+            el.holdLabel.innerHTML = `ĐANG NẠP<br />${percent}%`;
+            el.holdFeedback.textContent = `Đang truyền năng lượng... ${percent}%`;
+
+            // Audio + haptic pulse every 12%
+            const pulseStep = Math.floor(progress * 8);
+            if (pulseStep > lastPulseStep && progress < 1) {
+              lastPulseStep = pulseStep;
+              SoundEngine.playHoldPulse(progress);
+              if (navigator.vibrate && pulseStep > 0 && pulseStep % 2 === 0) {
+                navigator.vibrate(14);
+              }
+            }
+
+            if (progress >= 1) {
+              completeHold();
+              return;
+            }
+            holdRafId = requestAnimationFrame(step);
+          }
+
+          holdRafId = requestAnimationFrame(step);
+        }
+
+        function cancelHold() {
+          if (!state.isHolding) return;
+          state.isHolding = false;
+          if (holdRafId) {
+            cancelAnimationFrame(holdRafId);
+            holdRafId = null;
+          }
+
+          setHoldRingProgress(0);
+          el.holdBtn.classList.remove('hold-core-charging');
+          el.holdBtn.classList.add('hold-core-idle');
+          el.slotSection.classList.remove('machine-charging');
+          el.machineStatus.textContent = 'Sẵn sàng truyền năng lượng';
+          el.holdLabel.innerHTML = 'GIỮ 3 GIÂY<br />ĐỂ QUAY';
+
+          el.holdFeedback.textContent = 'Hãy giữ đủ 3 giây để truyền năng lượng';
+          el.holdFeedback.classList.remove('text-[#F3E5AB]');
+          el.holdFeedback.classList.add('text-amber-300');
+          SoundEngine.playHoldCancel();
+        }
+
+        function completeHold() {
+          state.isHolding = false;
+          if (holdRafId) {
+            cancelAnimationFrame(holdRafId);
+            holdRafId = null;
+          }
+          setHoldRingProgress(0);
+          el.holdBtn.classList.remove('hold-core-charging');
+          el.holdBtn.classList.add('hold-core-idle');
+          el.holdLabel.innerHTML = 'GIỮ 3 GIÂY<br />ĐỂ QUAY';
+
+          const result = generateDrawResult();
+          animateMechanicalSpin(result);
+        }
+
+        // =====================================================================
+        // 10. HTML5 CANVAS 9:16 HD CARD RENDERER (1080 x 1920)
+        // =====================================================================
+        function wrapCanvasText(ctx, text, maxWidth) {
+          const words = text.split(' ');
+          const lines = [];
+          let currentLine = '';
+
+          for (let i = 0; i < words.length; i++) {
+            const testLine = currentLine ? `${currentLine} ${words[i]}` : words[i];
+            if (ctx.measureText(testLine).width > maxWidth && currentLine) {
+              lines.push(currentLine);
+              currentLine = words[i];
+            } else {
+              currentLine = testLine;
+            }
+          }
+          if (currentLine) lines.push(currentLine);
+          return lines;
+        }
+
+        function drawRoundedRectPath(ctx, x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + w - r, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+          ctx.lineTo(x + w, y + h - r);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          ctx.lineTo(x + r, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+        }
+
+        async function ensureCanvasFontsReady() {
+          if (!document.fonts) return;
+          const timeoutPromise = new Promise((resolve) => setTimeout(resolve, 1200));
+          const loadPromises = Promise.allSettled([
+            document.fonts.ready,
+            document.fonts.load('500 34px "Plus Jakarta Sans"'),
+            document.fonts.load('600 30px "Plus Jakarta Sans"'),
+            document.fonts.load('700 32px "Plus Jakarta Sans"'),
+            document.fonts.load('700 44px "Cormorant Garamond"'),
+            document.fonts.load('700 136px "JetBrains Mono"')
+          ]);
+          await Promise.race([loadPromises, timeoutPromise]);
+        }
+
+        async function downloadHDCard() {
+          if (!state.lastResult) {
+            showToast('Hãy giữ 3 giây để quay số trước khi tải thẻ!');
+            return;
+          }
+
+          el.downloadCardBtn.disabled = true;
+          try {
+            await ensureCanvasFontsReady();
+
+            const res = state.lastResult;
+            const W = 1080;
+            const H = 1920;
+            const canvas = document.createElement('canvas');
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+
+            const FONT_SANS = '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            const FONT_SERIF = '"Cormorant Garamond", "Times New Roman", Georgia, serif';
+            const FONT_MONO = '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+
+            // 1. Royal Emerald Gradient Background
+            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+            bgGrad.addColorStop(0, '#041914');
+            bgGrad.addColorStop(0.5, '#072C24');
+            bgGrad.addColorStop(1, '#0B3B31');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // Radial Golden Aura behind Number Zone
+            const aura = ctx.createRadialGradient(W / 2, 860, 40, W / 2, 860, 560);
+            aura.addColorStop(0, 'rgba(212, 175, 55, 0.25)');
+            aura.addColorStop(0.6, 'rgba(212, 175, 55, 0.06)');
+            aura.addColorStop(1, 'rgba(6, 35, 29, 0)');
+            ctx.fillStyle = aura;
+            ctx.fillRect(0, 0, W, H);
+
+            // 2. Subtle Đông Sơn Concentric Motif on Canvas
+            ctx.save();
+            ctx.translate(W / 2, 860);
+            ctx.strokeStyle = 'rgba(212, 175, 55, 0.13)';
+            [160, 240, 330, 430, 520].forEach((radius, idx) => {
+              ctx.beginPath();
+              ctx.lineWidth = idx % 2 === 0 ? 2 : 1.2;
+              if (idx === 2 || idx === 4) {
+                ctx.setLineDash([12, 10]);
+              } else {
+                ctx.setLineDash([]);
+              }
+              ctx.arc(0, 0, radius, 0, Math.PI * 2);
+              ctx.stroke();
+            });
+            ctx.setLineDash([]);
+            for (let a = 0; a < 12; a++) {
+              const rad = (a * Math.PI) / 6;
+              ctx.beginPath();
+              ctx.moveTo(Math.cos(rad) * 165, Math.sin(rad) * 165);
+              ctx.lineTo(Math.cos(rad) * 430, Math.sin(rad) * 430);
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+            ctx.restore();
+
+            // 3. Double Gold Border Frame
+            ctx.strokeStyle = '#D4AF37';
+            ctx.lineWidth = 4;
+            drawRoundedRectPath(ctx, 48, 48, W - 96, H - 96, 36);
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(243, 229, 171, 0.45)';
+            ctx.lineWidth = 1.5;
+            drawRoundedRectPath(ctx, 68, 68, W - 136, H - 136, 28);
+            ctx.stroke();
+
+            // Corner Gold Ornaments
+            const corners = [
+              [92, 92],
+              [W - 92, 92],
+              [92, H - 92],
+              [W - 92, H - 92]
+            ];
+            corners.forEach(([cx, cy]) => {
+              ctx.fillStyle = '#D4AF37';
+              ctx.beginPath();
+              ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+              ctx.fill();
+            });
+
+            // 4. Header Title & Date
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#D4AF37';
+            ctx.font = `600 30px ${FONT_SANS}`;
+            ctx.fillText('THẺ XIN VÍA NĂNG LƯỢNG', W / 2, 185);
+
+            ctx.fillStyle = '#F3E5AB';
+            ctx.font = `600 38px ${FONT_MONO}`;
+            ctx.fillText(`Ngày ${res.dateDisplay}`, W / 2, 250);
+
+            // Decorative Divider
+            ctx.strokeStyle = 'rgba(212, 175, 55, 0.45)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(280, 298);
+            ctx.lineTo(800, 298);
+            ctx.stroke();
+
+            // 5. Intention Tag Pill
+            drawRoundedRectPath(ctx, W / 2 - 240, 355, 480, 74, 37);
+            ctx.fillStyle = 'rgba(11, 56, 47, 0.9)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(212, 175, 55, 0.7)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#F3E5AB';
+            ctx.font = `700 31px ${FONT_SANS}`;
+            ctx.fillText(`${res.intentionIcon}  Ý NIỆM: ${res.intentionLabel.toUpperCase()}`, W / 2, 404);
+
+            // 6. Hero Lucky Number Frame
+            drawRoundedRectPath(ctx, 110, 560, W - 220, 440, 32);
+            ctx.fillStyle = 'rgba(3, 22, 17, 0.86)';
+            ctx.fill();
+            ctx.strokeStyle = '#D4AF37';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(243, 229, 171, 0.78)';
+            ctx.font = `600 28px ${FONT_SANS}`;
+            ctx.fillText(`CON SỐ MAY MẮN (${res.mode} SỐ)`, W / 2, 635);
+
+            // Gold Gradient Digits
+            const numGrad = ctx.createLinearGradient(200, 700, 880, 920);
+            numGrad.addColorStop(0, '#FFF1BA');
+            numGrad.addColorStop(0.5, '#D4AF37');
+            numGrad.addColorStop(1, '#F3E5AB');
+            ctx.fillStyle = numGrad;
+
+            const digitFontSize = res.mode === 6 ? 136 : 196;
+            ctx.font = `700 ${digitFontSize}px ${FONT_MONO}`;
+            ctx.fillText(res.digits.split('').join(' '), W / 2, res.mode === 6 ? 835 : 855);
+
+            if (res.isSeeded && res.birthDate) {
+              ctx.fillStyle = '#A7F3D0';
+              ctx.font = `500 26px ${FONT_SANS}`;
+              ctx.fillText(`Định vị bản mệnh: ${res.birthDate} • ${res.gender}`, W / 2, 950);
+            }
+
+            // 7. Prosperity Index Badge
+            drawRoundedRectPath(ctx, 140, 1065, W - 280, 88, 44);
+            const badgeGrad = ctx.createLinearGradient(140, 1065, W - 140, 1153);
+            badgeGrad.addColorStop(0, '#F3E5AB');
+            badgeGrad.addColorStop(0.5, '#D4AF37');
+            badgeGrad.addColorStop(1, '#C59B27');
+            ctx.fillStyle = badgeGrad;
+            ctx.fill();
+
+            ctx.fillStyle = '#051D17';
+            ctx.font = `700 31px ${FONT_SANS}`;
+            ctx.fillText(`🔥 CHỈ SỐ VƯỢNG KHÍ: ${res.prosperity}% • ĐẠI CÁT`, W / 2, 1121);
+
+            // 8. Uplifting Energy Message
+            ctx.fillStyle = '#FBF6E4';
+            ctx.font = `500 33px ${FONT_SANS}`;
+            const lines = wrapCanvasText(ctx, res.message, W - 200);
+            let lineY = 1248;
+            lines.slice(0, 7).forEach((line) => {
+              ctx.fillText(line, W / 2, lineY);
+              lineY += 52;
+            });
+
+            // 9. Bottom Brand Signature
+            ctx.strokeStyle = 'rgba(212, 175, 55, 0.35)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(220, 1680);
+            ctx.lineTo(860, 1680);
+            ctx.stroke();
+
+            ctx.fillStyle = '#D4AF37';
+            ctx.font = `700 44px ${FONT_SERIF}`;
+            ctx.fillText('CON SỐ MAY MẮN', W / 2, 1750);
+
+            ctx.fillStyle = 'rgba(243, 229, 171, 0.72)';
+            ctx.font = `500 24px ${FONT_SANS}`;
+            ctx.fillText('Minh bạch • Ngẫu nhiên 100% • Giải trí tích cực', W / 2, 1805);
+
+            // Render data URL for immediate modal display (safe for long-press/right-click save)
+            const dataUrl = canvas.toDataURL('image/png');
+            el.cardPreviewImg.src = dataUrl;
+            openModal(el.modalCardPreview);
+
+            // Simultaneously trigger automatic PNG file download
+            canvas.toBlob((blob) => {
+              const downloadUrl = blob ? URL.createObjectURL(blob) : dataUrl;
+              const link = document.createElement('a');
+              link.href = downloadUrl;
+              link.download = `Con-So-May-Man-${res.dateCompact}-${res.digits}.png`;
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              if (blob) {
+                setTimeout(() => URL.revokeObjectURL(downloadUrl), 1500);
+              }
+              showToast('Đã tạo và tải Thẻ Xin Vía HD!');
+            }, 'image/png');
+          } finally {
+            el.downloadCardBtn.disabled = state.isSpinning || !state.lastResult;
+          }
+        }
+
+        // =====================================================================
+        // 11. UI STATE SYNCHRONIZATION & MODALS
+        // =====================================================================
+        let toastTimer = null;
+        function showToast(msg) {
+          el.toast.textContent = msg;
+          el.toast.classList.remove('opacity-0', 'translate-y-3');
+          el.toast.classList.add('opacity-100', 'translate-y-0');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            el.toast.classList.add('opacity-0', 'translate-y-3');
+            el.toast.classList.remove('opacity-100', 'translate-y-0');
+          }, 2600);
+        }
+
+        function updateControlLock(locked) {
+          el.modeBtns.forEach((b) => (b.disabled = locked));
+          el.genderBtns.forEach((b) => (b.disabled = locked));
+          el.intentionBtns.forEach((b) => (b.disabled = locked));
+          el.dobInput.disabled = locked;
+          el.downloadCardBtn.disabled = locked || !state.lastResult;
+        }
+
+        function syncControlsUI() {
+          // Mode Buttons
+          el.modeBtns.forEach((btn) => {
+            const m = Number(btn.dataset.mode);
+            const active = m === state.mode;
+            btn.setAttribute('aria-pressed', String(active));
+            if (active) {
+              btn.className =
+                'mode-btn min-h-[42px] rounded-lg text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB] gold-btn-gradient shadow-md';
+            } else {
+              btn.className =
+                'mode-btn min-h-[42px] rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB] text-[#F3E5AB]/75 hover:text-[#F3E5AB] hover:bg-white/5';
+            }
+          });
+
+          // Gender Buttons
+          el.genderBtns.forEach((btn) => {
+            const g = btn.dataset.gender;
+            const active = g === state.gender;
+            btn.setAttribute('aria-pressed', String(active));
+            if (active) {
+              btn.className =
+                'gender-btn rounded-lg text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB] gold-btn-gradient shadow-sm';
+            } else {
+              btn.className =
+                'gender-btn rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB] text-[#F3E5AB]/70 hover:text-[#F3E5AB]';
+            }
+          });
+
+          // Intention Buttons
+          el.intentionBtns.forEach((btn) => {
+            const key = btn.dataset.intention;
+            const active = key === state.intention;
+            btn.setAttribute('aria-pressed', String(active));
+            if (active) {
+              btn.className =
+                'intention-btn min-h-[44px] px-2 py-2 rounded-xl border text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB] border-[#F3E5AB] bg-[#D4AF37]/25 text-[#F3E5AB] shadow-[0_0_16px_rgba(212,175,55,0.22)]';
+            } else {
+              btn.className =
+                'intention-btn min-h-[44px] px-2 py-2 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB] border-[#D4AF37]/25 bg-[#031611]/75 text-[#F3E5AB]/75 hover:border-[#D4AF37]/55 hover:text-[#F3E5AB]';
+            }
+          });
+
+          // Sound toggle
+          el.soundToggleBtn.setAttribute('aria-pressed', String(state.soundEnabled));
+          el.soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
+          el.soundLabel.textContent = state.soundEnabled ? 'Âm thanh' : 'Đã tắt';
+
+          // Clear DOB button
+          if (state.birthDate.length > 0) {
+            el.dobClearBtn.classList.remove('hidden');
+            el.dobClearBtn.classList.add('flex');
+          } else {
+            el.dobClearBtn.classList.add('hidden');
+            el.dobClearBtn.classList.remove('flex');
+          }
+        }
+
+        function openModal(modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          document.body.style.overflow = '';
+          state.confirmClearHistory = false;
+          el.clearHistoryBtn.textContent = 'Xóa lịch sử';
+        }
+
+        // =====================================================================
+        // 12. EVENT LISTENERS
+        // =====================================================================
+        el.modeBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (state.isSpinning) return;
+            state.mode = Number(btn.dataset.mode);
+            syncControlsUI();
+            buildReels();
+          });
+        });
+
+        el.genderBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (state.isSpinning) return;
+            state.gender = btn.dataset.gender;
+            syncControlsUI();
+          });
+        });
+
+        el.intentionBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (state.isSpinning) return;
+            state.intention = btn.dataset.intention;
+            syncControlsUI();
+          });
+        });
+
+        // Birth date DD/MM/YYYY masked input + native date sync
+        el.dobInput.addEventListener('input', (e) => {
+          const formatted = formatMaskedDate(e.target.value);
+          e.target.value = formatted;
+          state.birthDate = formatted;
+          el.dobError.classList.add('hidden');
+
+          if (isValidDDMMYYYY(formatted)) {
+            const [d, m, y] = formatted.split('/');
+            el.dobNative.value = `${y}-${m}-${d}`;
+          }
+          syncControlsUI();
+        });
+
+        el.dobNative.addEventListener('change', (e) => {
+          if (!e.target.value) return;
+          const [y, m, d] = e.target.value.split('-');
+          const formatted = `${d}/${m}/${y}`;
+          el.dobInput.value = formatted;
+          state.birthDate = formatted;
+          el.dobError.classList.add('hidden');
+          syncControlsUI();
+        });
+
+        el.dobClearBtn.addEventListener('click', () => {
+          if (state.isSpinning) return;
+          el.dobInput.value = '';
+          el.dobNative.value = '';
+          state.birthDate = '';
+          el.dobError.classList.add('hidden');
+          syncControlsUI();
+        });
+
+        // Sound Toggle
+        el.soundToggleBtn.addEventListener('click', () => {
+          state.soundEnabled = !state.soundEnabled;
+          syncControlsUI();
+          if (state.soundEnabled) {
+            SoundEngine.ensureContext();
+            SoundEngine.playReelLockChime(2);
+          }
+        });
+
+        // Hold 3s Events (Pointer + Keyboard Accessibility)
+        el.holdBtn.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          startHold(e);
+        });
+        window.addEventListener('pointerup', cancelHold);
+        window.addEventListener('pointercancel', cancelHold);
+        el.holdBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+
+        el.holdBtn.addEventListener('keydown', (e) => {
+          if ((e.code === 'Space' || e.code === 'Enter') && !e.repeat) {
+            e.preventDefault();
+            startHold(e);
+          }
+        });
+        el.holdBtn.addEventListener('keyup', (e) => {
+          if (e.code === 'Space' || e.code === 'Enter') {
+            e.preventDefault();
+            cancelHold();
+          }
+        });
+
+        // Download HD Card
+        el.downloadCardBtn.addEventListener('click', downloadHDCard);
+
+        // Modals
+        el.pinBtn.addEventListener('click', () => openModal(el.modalPin));
+        el.historyBtn.addEventListener('click', () => {
+          renderHistory();
+          openModal(el.modalHistory);
+        });
+        if (el.desktopHistoryBtn) {
+          el.desktopHistoryBtn.addEventListener('click', () => {
+            renderHistory();
+            openModal(el.modalHistory);
+          });
+        }
+
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.closeModal;
+            const modal = document.getElementById(id);
+            if (modal) closeModal(modal);
+          });
+        });
+
+        [el.modalPin, el.modalHistory, el.modalCardPreview].forEach((modal) => {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal(modal);
+          });
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (!el.modalPin.classList.contains('hidden')) closeModal(el.modalPin);
+            if (!el.modalHistory.classList.contains('hidden')) closeModal(el.modalHistory);
+            if (!el.modalCardPreview.classList.contains('hidden')) closeModal(el.modalCardPreview);
+          }
+        });
+
+        // Two-tap inline Clear History confirmation (no window.confirm)
+        el.clearHistoryBtn.addEventListener('click', () => {
+          if (!state.confirmClearHistory) {
+            state.confirmClearHistory = true;
+            el.clearHistoryBtn.textContent = 'Bấm lại để xác nhận xóa';
+            return;
+          }
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch {
+            // ignore
+          }
+          state.confirmClearHistory = false;
+          el.clearHistoryBtn.textContent = 'Xóa lịch sử';
+          renderHistory();
+          showToast('Đã xóa toàn bộ lịch sử quay số');
+        });
+
+        // =====================================================================
+        // 13. INITIALIZATION
+        // =====================================================================
+        function init() {
+          const today = getTodayParts();
+          el.todayLabel.textContent = `Hôm nay ${today.display}`;
+          el.downloadCardBtn.disabled = true;
+          syncControlsUI();
+          buildReels();
+          renderHistory();
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>
