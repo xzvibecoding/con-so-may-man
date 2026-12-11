@@ -316,6 +316,20 @@
           inset 0 0 24px rgba(212, 175, 55, 0.42);
       }
 
+      .hold-core-locked {
+        background: linear-gradient(180deg, rgba(46, 58, 54, 0.9) 0%, rgba(22, 31, 28, 0.96) 100%) !important;
+        border-color: rgba(212, 175, 55, 0.35) !important;
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.55);
+        opacity: 0.78;
+        cursor: not-allowed !important;
+      }
+
+      .hold-core-locked svg,
+      .hold-core-locked span {
+        opacity: 0.82;
+        filter: grayscale(35%);
+      }
+
       /* Custom Scrollbar for History Modal */
       .royal-scroll::-webkit-scrollbar {
         width: 6px;
@@ -630,26 +644,41 @@
               <button
                 type="button"
                 data-intention="tai-loc"
-                class="intention-btn min-h-[44px] px-2 py-2 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+                class="intention-btn relative min-h-[44px] px-2 py-2 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
               >
                 <span aria-hidden="true">💰</span>
                 <span>Tài lộc</span>
+                <span
+                  class="intention-check hidden absolute top-0.5 right-1 text-[11px] font-bold leading-none text-emerald-300 drop-shadow-[0_0_4px_rgba(16,185,129,0.75)]"
+                  title="Đã khai mở hôm nay"
+                  aria-hidden="true"
+                >✓</span>
               </button>
               <button
                 type="button"
                 data-intention="cong-viec"
-                class="intention-btn min-h-[44px] px-2 py-2 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+                class="intention-btn relative min-h-[44px] px-2 py-2 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
               >
                 <span aria-hidden="true">💼</span>
                 <span>Công việc</span>
+                <span
+                  class="intention-check hidden absolute top-0.5 right-1 text-[11px] font-bold leading-none text-emerald-300 drop-shadow-[0_0_4px_rgba(16,185,129,0.75)]"
+                  title="Đã khai mở hôm nay"
+                  aria-hidden="true"
+                >✓</span>
               </button>
               <button
                 type="button"
                 data-intention="van-may"
-                class="intention-btn min-h-[44px] px-2 py-2 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+                class="intention-btn relative min-h-[44px] px-2 py-2 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
               >
                 <span aria-hidden="true">✨</span>
                 <span>Vận may</span>
+                <span
+                  class="intention-check hidden absolute top-0.5 right-1 text-[11px] font-bold leading-none text-emerald-300 drop-shadow-[0_0_4px_rgba(16,185,129,0.75)]"
+                  title="Đã khai mở hôm nay"
+                  aria-hidden="true"
+                >✓</span>
               </button>
             </div>
           </div>
@@ -1161,6 +1190,7 @@
           soundEnabled: true,
           isHolding: false,
           isSpinning: false,
+          isLockedToday: false,
           lastResult: null, // { digits, prosperity, intention, intentionLabel, mode, isSeeded, birthDate, gender, message, dateDisplay, timestamp }
           confirmClearHistory: false
         };
@@ -1480,8 +1510,50 @@
         }
 
         // =====================================================================
-        // 7. LOCALSTORAGE HISTORY MANAGEMENT
+        // 7. LOCALSTORAGE HISTORY & DAILY SPIN LOCK MANAGEMENT
         // =====================================================================
+        function getDailySpinKey(mode, intention) {
+          const today = getTodayParts();
+          const cleanIntention = String(intention).replace(/-/g, '');
+          return `spin_${today.iso}_${mode}_${cleanIntention}`;
+        }
+
+        function loadDailySpin(mode, intention) {
+          try {
+            const raw = localStorage.getItem(getDailySpinKey(mode, intention));
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            return parsed && parsed.digits ? parsed : null;
+          } catch {
+            return null;
+          }
+        }
+
+        function saveDailySpin(entry) {
+          try {
+            const key = getDailySpinKey(entry.mode, entry.intention);
+            localStorage.setItem(key, JSON.stringify(entry));
+          } catch {
+            // Ignore storage quota issues gracefully
+          }
+        }
+
+        function cleanupOldDailySpins() {
+          try {
+            const todayPrefix = `spin_${getTodayParts().iso}_`;
+            const keysToRemove = [];
+            for (let i = 0; i < localStorage.length; i++) {
+              const k = localStorage.key(i);
+              if (k && k.startsWith('spin_') && !k.startsWith(todayPrefix)) {
+                keysToRemove.push(k);
+              }
+            }
+            keysToRemove.forEach((k) => localStorage.removeItem(k));
+          } catch {
+            // Ignore storage access issues gracefully
+          }
+        }
+
         function loadHistory() {
           try {
             const raw = localStorage.getItem(STORAGE_KEY);
@@ -1602,7 +1674,7 @@
           };
         }
 
-        function buildReels(initialDigits) {
+        function buildReels(initialDigits, isLocked = false) {
           const count = state.mode;
           const dims = getReelDimensions(count);
           const displayChars =
@@ -1611,7 +1683,7 @@
           el.reelsContainer.innerHTML = '';
           displayChars.forEach((digit) => {
             const win = document.createElement('div');
-            win.className = `reel-window ${dims.widthClass}`;
+            win.className = `reel-window ${dims.widthClass}${isLocked ? ' locked' : ''}`;
 
             const strip = document.createElement('div');
             strip.className = 'reel-strip';
@@ -1754,9 +1826,10 @@
           }
 
           renderResult(result);
+          saveDailySpin(result);
           saveHistoryItem(result);
           renderHistory();
-          el.holdFeedback.textContent = 'Giữ lại 3 giây nếu bạn muốn quay lượt mới';
+          applyCombinationState();
         }
 
         function renderResult(result) {
@@ -1782,6 +1855,58 @@
           el.downloadCardBtn.disabled = false;
         }
 
+        function resetResultToIdle() {
+          el.resultActive.classList.add('hidden');
+          el.resultActive.classList.remove('flex');
+          el.resultIdle.classList.remove('hidden');
+          el.resultIdle.classList.add('lg:flex');
+          document.getElementById('result-panel').classList.add('hidden', 'lg:flex');
+          el.downloadCardBtn.disabled = true;
+        }
+
+        function applyCombinationState() {
+          const saved = loadDailySpin(state.mode, state.intention);
+
+          if (saved) {
+            state.isLockedToday = true;
+            state.lastResult = saved;
+            buildReels(saved.digits, true);
+            renderResult(saved);
+            el.machineStatus.textContent = 'Tổ hợp này đã định vị hôm nay';
+
+            el.holdBtn.disabled = true;
+            el.holdBtn.classList.remove('hold-core-idle', 'hold-core-charging');
+            el.holdBtn.classList.add('hold-core-locked');
+            el.holdLabel.innerHTML = 'ĐÃ ĐỊNH VỊ<br />HÔM NAY';
+            el.holdBtn.setAttribute('aria-label', 'Tổ hợp này đã được định vị trong ngày hôm nay');
+            setHoldRingProgress(1);
+
+            el.holdFeedback.textContent =
+              'Mỗi ý niệm chỉ khai mở 1 lần/ngày. Hãy chọn chế độ/ý niệm khác hoặc quay lại vào ngày mai.';
+            el.holdFeedback.classList.remove('text-amber-300');
+            el.holdFeedback.classList.add('text-[#F3E5AB]/75');
+          } else {
+            state.isLockedToday = false;
+            state.lastResult = null;
+            buildReels(null, false);
+            resetResultToIdle();
+            el.machineStatus.textContent = 'Sẵn sàng truyền năng lượng';
+
+            el.holdBtn.disabled = false;
+            el.holdBtn.classList.remove('hold-core-locked', 'hold-core-charging');
+            el.holdBtn.classList.add('hold-core-idle');
+            el.holdLabel.innerHTML = 'GIỮ 3 GIÂY<br />ĐỂ QUAY';
+            el.holdBtn.setAttribute('aria-label', 'Giữ 3 giây để quay số may mắn');
+            setHoldRingProgress(0);
+
+            el.holdFeedback.textContent = 'Chạm và giữ liên tục để truyền năng lượng';
+            el.holdFeedback.classList.remove('text-amber-300');
+            el.holdFeedback.classList.add('text-[#F3E5AB]/80');
+          }
+
+          syncControlsUI();
+        }
+
         // =====================================================================
         // 9. HOLD 3 SECONDS TO SPIN CONTROLLER
         // =====================================================================
@@ -1797,7 +1922,7 @@
 
         function startHold(evt) {
           if (evt && evt.type === 'pointerdown' && evt.button !== 0 && evt.pointerType === 'mouse') return;
-          if (state.isSpinning || state.isHolding) return;
+          if (state.isSpinning || state.isHolding || state.isLockedToday) return;
 
           // Validate birth date if user partially entered one
           const rawDob = el.dobInput.value.trim();
@@ -2204,17 +2329,27 @@
             }
           });
 
-          // Intention Buttons
+          // Intention Buttons + Daily Completed Checkmark (✓)
           el.intentionBtns.forEach((btn) => {
             const key = btn.dataset.intention;
             const active = key === state.intention;
+            const doneToday = Boolean(loadDailySpin(state.mode, key));
             btn.setAttribute('aria-pressed', String(active));
             if (active) {
               btn.className =
-                'intention-btn min-h-[44px] px-2 py-2 rounded-xl border text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB] border-[#F3E5AB] bg-[#D4AF37]/25 text-[#F3E5AB] shadow-[0_0_16px_rgba(212,175,55,0.22)]';
+                'intention-btn relative min-h-[44px] px-2 py-2 rounded-xl border text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB] border-[#F3E5AB] bg-[#D4AF37]/25 text-[#F3E5AB] shadow-[0_0_16px_rgba(212,175,55,0.22)]';
             } else {
               btn.className =
-                'intention-btn min-h-[44px] px-2 py-2 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB] border-[#D4AF37]/25 bg-[#031611]/75 text-[#F3E5AB]/75 hover:border-[#D4AF37]/55 hover:text-[#F3E5AB]';
+                'intention-btn relative min-h-[44px] px-2 py-2 rounded-xl border text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 transition-all whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB] border-[#D4AF37]/25 bg-[#031611]/75 text-[#F3E5AB]/75 hover:border-[#D4AF37]/55 hover:text-[#F3E5AB]';
+            }
+
+            const checkEl = btn.querySelector('.intention-check');
+            if (checkEl) {
+              if (doneToday) {
+                checkEl.classList.remove('hidden');
+              } else {
+                checkEl.classList.add('hidden');
+              }
             }
           });
 
@@ -2252,10 +2387,9 @@
         // =====================================================================
         el.modeBtns.forEach((btn) => {
           btn.addEventListener('click', () => {
-            if (state.isSpinning) return;
+            if (state.isSpinning || state.isHolding) return;
             state.mode = Number(btn.dataset.mode);
-            syncControlsUI();
-            buildReels();
+            applyCombinationState();
           });
         });
 
@@ -2269,9 +2403,9 @@
 
         el.intentionBtns.forEach((btn) => {
           btn.addEventListener('click', () => {
-            if (state.isSpinning) return;
+            if (state.isSpinning || state.isHolding) return;
             state.intention = btn.dataset.intention;
-            syncControlsUI();
+            applyCombinationState();
           });
         });
 
@@ -2400,11 +2534,11 @@
         // 13. INITIALIZATION
         // =====================================================================
         function init() {
+          cleanupOldDailySpins();
           const today = getTodayParts();
           el.todayLabel.textContent = `Hôm nay ${today.display}`;
           el.downloadCardBtn.disabled = true;
-          syncControlsUI();
-          buildReels();
+          applyCombinationState();
           renderHistory();
         }
 
