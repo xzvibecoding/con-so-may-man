@@ -25,8 +25,8 @@
       rel="stylesheet"
     />
 
-    <!-- Local Tailwind CSS compiled via Vite -->
-    <link rel="stylesheet" href="/src/index.css" />
+    <!-- Standalone Tailwind CSS (works everywhere: Vercel, Zalo, Mobile WebView) -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
       :root {
@@ -54,6 +54,78 @@
         color: var(--ivory-text);
         font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
         overflow-x: hidden;
+      }
+
+      /* Lock SVG sizing globally to prevent oversized icons before/without CSS */
+      svg {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        flex-shrink: 0;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .bg-dongson-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .bg-dongson-svg {
+        width: 920px;
+        height: 920px;
+        max-width: none !important;
+        opacity: 0.085;
+        color: #d4af37;
+        flex-shrink: 0;
+      }
+
+      .icon-logo {
+        width: 20px;
+        height: 20px;
+      }
+
+      .icon-sm {
+        width: 16px;
+        height: 16px;
+      }
+
+      .gear-svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .hold-ring-svg {
+        width: 144px;
+        height: 144px;
+      }
+
+      .fingerprint-svg {
+        width: 36px;
+        height: 36px;
+      }
+
+      @media (min-width: 640px) {
+        .gear-svg {
+          width: 32px;
+          height: 32px;
+        }
+        .hold-ring-svg {
+          width: 160px;
+          height: 160px;
+        }
+        .fingerprint-svg {
+          width: 40px;
+          height: 40px;
+        }
       }
 
       .font-display {
@@ -269,7 +341,7 @@
   <body class="relative min-h-screen flex flex-col selection:bg-[#D4AF37]/30 selection:text-[#F3E5AB]">
     <!-- Subtle Background Layer: Đông Sơn Bronze Drum & Feng-Shui Concentric SVG -->
     <div
-      class="fixed inset-0 pointer-events-none overflow-hidden z-0 flex items-center justify-center"
+      class="bg-dongson-layer fixed inset-0 pointer-events-none overflow-hidden z-0 flex items-center justify-center"
       aria-hidden="true"
     >
       <div
@@ -278,8 +350,10 @@
       ></div>
 
       <svg
+        width="920"
+        height="920"
         viewBox="0 0 1000 1000"
-        class="w-[920px] h-[920px] max-w-none opacity-[0.085] text-[#D4AF37]"
+        class="bg-dongson-svg w-[920px] h-[920px] max-w-none opacity-[0.085] text-[#D4AF37]"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
@@ -352,8 +426,9 @@
         >
           <span
             class="w-8 h-8 rounded-full flex items-center justify-center border border-[#D4AF37]/60 bg-[#082E25] shadow-inner shrink-0"
+            style="width: 32px; height: 32px;"
           >
-            <svg viewBox="0 0 36 36" class="w-5 h-5 text-[#F3E5AB]" fill="none" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 36 36" class="icon-logo w-5 h-5 text-[#F3E5AB]" fill="none" aria-hidden="true">
               <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.5" />
               <circle cx="18" cy="18" r="9.5" stroke="#D4AF37" stroke-width="1.1" stroke-dasharray="2.5 2.5" />
               <rect x="13.5" y="13.5" width="9" height="9" rx="1.2" stroke="currentColor" stroke-width="1.4" />
@@ -372,7 +447,7 @@
           <button
             id="btn-pin-home"
             type="button"
-            class="min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3.5 py-1.5 rounded-full border border-[#D4AF37]/65 bg-[#093229]/80 hover:bg-[#0D4438] text-[#F3E5AB] text-[11px] sm:text-xs font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+            class="min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3.5 py-1.5 rounded-full border border-[#D4AF37]/65 bg-[#093229]/80 hover:bg-[#0D4438] text-[#F3E5AB] text-[11px] sm:text-xs font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
           >
             <span aria-hidden="true">📌</span>
             <span class="hidden min-[380px]:inline">Ghim ra màn hình chính</span>
@@ -382,13 +457,15 @@
           <button
             id="btn-open-history"
             type="button"
-            class="min-h-[40px] min-w-[40px] sm:px-3 py-1.5 rounded-full border border-[#D4AF37]/35 bg-[#072921]/80 hover:border-[#D4AF37]/70 hover:bg-[#0B392F] text-[#F3E5AB] text-xs font-medium flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+            class="min-h-[40px] min-w-[40px] sm:px-3 py-1.5 rounded-full border border-[#D4AF37]/35 bg-[#072921]/80 hover:border-[#D4AF37]/70 hover:bg-[#0B392F] text-[#F3E5AB] text-xs font-medium flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
             aria-label="Xem lịch sử quay số"
             title="Lịch sử"
           >
             <svg
+              width="16"
+              height="16"
               viewBox="0 0 24 24"
-              class="w-4 h-4 text-[#D4AF37] shrink-0"
+              class="icon-sm w-4 h-4 text-[#D4AF37] shrink-0"
               fill="none"
               stroke="currentColor"
               stroke-width="2"
@@ -488,8 +565,10 @@
                   aria-label="Mở lịch chọn ngày sinh"
                 >
                   <svg
+                    width="16"
+                    height="16"
                     viewBox="0 0 24 24"
-                    class="w-4 h-4"
+                    class="icon-sm w-4 h-4"
                     fill="none"
                     stroke="currentColor"
                     stroke-width="2"
@@ -608,7 +687,7 @@
           <div class="flex items-center justify-between gap-1.5 sm:gap-3">
             <!-- Left Flanking Brass Gear -->
             <div class="hidden min-[360px]:flex flex-col items-center justify-center shrink-0 w-6 sm:w-9 opacity-90" aria-hidden="true">
-              <svg viewBox="0 0 64 64" class="w-6 h-6 sm:w-8 sm:h-8 text-[#D4AF37] gear-cw" fill="none">
+              <svg width="28" height="28" viewBox="0 0 64 64" class="gear-svg w-6 h-6 sm:w-8 sm:h-8 text-[#D4AF37] gear-cw" fill="none">
                 <path
                   d="M28 4h8l2 7.2a21 21 0 0 1 5.6 2.3l6.4-3.8 5.6 5.6-3.8 6.4a21 21 0 0 1 2.3 5.6L60 28v8l-7.2 2a21 21 0 0 1-2.3 5.6l3.8 6.4-5.6 5.6-6.4-3.8a21 21 0 0 1-5.6 2.3L36 60h-8l-2-7.2a21 21 0 0 1-5.6-2.3l-6.4 3.8-5.6-5.6 3.8-6.4a21 21 0 0 1-2.3-5.6L4 36v-8l7.2-2a21 21 0 0 1 2.3-5.6l-3.8-6.4 5.6-5.6 6.4 3.8a21 21 0 0 1 5.6-2.3L28 4Z"
                   stroke="currentColor"
@@ -634,7 +713,7 @@
 
             <!-- Right Flanking Brass Gear -->
             <div class="hidden min-[360px]:flex flex-col items-center justify-center shrink-0 w-6 sm:w-9 opacity-90" aria-hidden="true">
-              <svg viewBox="0 0 64 64" class="w-6 h-6 sm:w-8 sm:h-8 text-[#D4AF37] gear-ccw" fill="none">
+              <svg width="28" height="28" viewBox="0 0 64 64" class="gear-svg w-6 h-6 sm:w-8 sm:h-8 text-[#D4AF37] gear-ccw" fill="none">
                 <path
                   d="M28 4h8l2 7.2a21 21 0 0 1 5.6 2.3l6.4-3.8 5.6 5.6-3.8 6.4a21 21 0 0 1 2.3 5.6L60 28v8l-7.2 2a21 21 0 0 1-2.3 5.6l3.8 6.4-5.6 5.6-6.4-3.8a21 21 0 0 1-5.6 2.3L36 60h-8l-2-7.2a21 21 0 0 1-5.6-2.3l-6.4 3.8-5.6-5.6 3.8-6.4a21 21 0 0 1-2.3-5.6L4 36v-8l7.2-2a21 21 0 0 1 2.3-5.6l-3.8-6.4 5.6-5.6 6.4 3.8a21 21 0 0 1 5.6-2.3L28 4Z"
                   stroke="currentColor"
@@ -724,8 +803,10 @@
           <div class="relative flex items-center justify-center">
             <!-- Outer SVG Progress Ring (0% -> 100%) -->
             <svg
+              width="144"
+              height="144"
               viewBox="0 0 144 144"
-              class="w-36 h-36 sm:w-40 sm:h-40 -rotate-90 pointer-events-none"
+              class="hold-ring-svg w-36 h-36 sm:w-40 sm:h-40 -rotate-90 pointer-events-none"
               aria-hidden="true"
             >
               <circle
@@ -766,8 +847,10 @@
             >
               <!-- Glowing Gold Fingerprint SVG -->
               <svg
+                width="38"
+                height="38"
                 viewBox="0 0 48 48"
-                class="w-9 h-9 sm:w-10 sm:h-10 text-[#F3E5AB] drop-shadow-[0_0_8px_rgba(212,175,55,0.65)] pointer-events-none"
+                class="fingerprint-svg w-9 h-9 sm:w-10 sm:h-10 text-[#F3E5AB] drop-shadow-[0_0_8px_rgba(212,175,55,0.65)] pointer-events-none"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2"
@@ -1505,7 +1588,7 @@
         function getReelDimensions(mode) {
           if (mode === 6) {
             return {
-              widthClass: 'w-9 h-16 sm:w-14 sm:h-22 rounded-lg',
+              widthClass: 'w-9 h-16 sm:w-14 sm:h-[88px] rounded-lg',
               fontClass: 'text-2xl sm:text-4xl',
               heightPxMobile: 64,
               heightPxDesktop: 88
