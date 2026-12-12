@@ -940,6 +940,54 @@
             <span>TẢI THẺ XIN VÍA (HD)</span>
           </button>
 
+          <!-- Affiliate Referral Card (shown only after spinning a number) -->
+          <div
+            id="affiliate-card"
+            class="hidden royal-card gold-border-glow rounded-2xl p-4 flex-col gap-3 border border-[#D4AF37]/75 shadow-[0_0_24px_rgba(212,175,55,0.16)]"
+          >
+            <div class="flex flex-col gap-1">
+              <h3 class="text-sm sm:text-[15px] font-bold text-[#FBF6E4] leading-snug">
+                🏦 Sở hữu số tài khoản trùng con số may mắn
+                <span
+                  id="affiliate-lucky-number"
+                  class="font-mono-num font-bold text-[#F3E5AB] tracking-wider ml-1"
+                >
+                  888
+                </span>
+              </h3>
+              <p class="text-xs text-[#F3E5AB]/80 leading-relaxed">
+                Mở tài khoản ngân hàng online miễn phí 2 phút. Nhập mã ưu đãi bên dưới khi đăng ký để được miễn phí chọn số đẹp:
+              </p>
+            </div>
+
+            <!-- Highlighted Referral Code Box -->
+            <div
+              class="rounded-xl bg-[#031611]/90 border border-[#D4AF37]/55 px-3 py-2.5 flex items-center justify-between gap-2.5"
+            >
+              <span class="text-xs sm:text-sm font-bold text-[#FFE89E] tracking-wide truncate">
+                Mã ưu đãi: <span class="font-mono-num text-[#FFF3C4]">AT882767</span>
+              </span>
+              <button
+                id="btn-copy-referral"
+                type="button"
+                class="shrink-0 min-h-[34px] px-3 py-1.5 rounded-lg border border-[#D4AF37]/70 bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 active:scale-[0.98] text-[#F3E5AB] text-xs font-bold transition-all cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+              >
+                📋 Copy mã
+              </button>
+            </div>
+
+            <!-- Primary Affiliate CTA -->
+            <a
+              id="btn-affiliate-cta"
+              href="https://shorten.asia/apFqcsD3"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full min-h-[44px] px-4 py-2.5 rounded-xl gold-btn-gradient font-bold text-xs sm:text-sm tracking-wide shadow-[0_8px_22px_-6px_rgba(212,175,55,0.45)] hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center text-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F3E5AB]"
+            >
+              MỞ TÀI KHOẢN &amp; CHỌN SỐ NGAY ➔
+            </a>
+          </div>
+
           <!-- Compact Desktop Recent History Preview -->
           <div class="hidden lg:flex flex-col gap-2 royal-card gold-border-glow rounded-2xl p-4">
             <div class="flex items-center justify-between">
@@ -1323,6 +1371,10 @@
           resultActionTipBox: document.getElementById('result-action-tip-box'),
           resultActionTip: document.getElementById('result-action-tip'),
           downloadCardBtn: document.getElementById('btn-download-card'),
+          affiliateCard: document.getElementById('affiliate-card'),
+          affiliateNumber: document.getElementById('affiliate-lucky-number'),
+          copyRefBtn: document.getElementById('btn-copy-referral'),
+          affiliateCtaBtn: document.getElementById('btn-affiliate-cta'),
           pinBtn: document.getElementById('btn-pin-home'),
           historyBtn: document.getElementById('btn-open-history'),
           desktopHistoryBtn: document.getElementById('btn-desktop-history'),
@@ -1985,6 +2037,12 @@
           }
 
           el.downloadCardBtn.disabled = false;
+
+          if (el.affiliateCard && el.affiliateNumber) {
+            el.affiliateNumber.textContent = result.digits;
+            el.affiliateCard.classList.remove('hidden');
+            el.affiliateCard.classList.add('flex');
+          }
         }
 
         function resetResultToIdle() {
@@ -1994,6 +2052,11 @@
           el.resultIdle.classList.add('lg:flex');
           document.getElementById('result-panel').classList.add('hidden', 'lg:flex');
           el.downloadCardBtn.disabled = true;
+
+          if (el.affiliateCard) {
+            el.affiliateCard.classList.add('hidden');
+            el.affiliateCard.classList.remove('flex');
+          }
         }
 
         function applyCombinationState() {
@@ -2014,7 +2077,7 @@
             setHoldRingProgress(1);
 
             el.holdFeedback.textContent =
-              'Mỗi ý niệm chỉ khai mở 1 lần/ngày. Hãy chọn chế độ/ý niệm khác hoặc quay lại vào ngày mai.';
+              'Mỗi ý niệm chỉ khai mở 1 lần/ngày. Hãy thử chọn ý niệm/chế độ khác hoặc quay lại vào ngày mai.';
             el.holdFeedback.classList.remove('text-amber-300');
             el.holdFeedback.classList.add('text-[#F3E5AB]/75');
           } else {
@@ -2638,6 +2701,72 @@
 
         // Download HD Card
         el.downloadCardBtn.addEventListener('click', downloadHDCard);
+
+        // Affiliate Referral Copy & CTA
+        const REFERRAL_CODE = 'AT882767';
+        let copyBtnTimer = null;
+
+        function fallbackCopyText(text) {
+          try {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly', '');
+            textarea.style.position = 'fixed';
+            textarea.style.top = '-9999px';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            textarea.setSelectionRange(0, textarea.value.length);
+            const ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            return ok;
+          } catch {
+            return false;
+          }
+        }
+
+        function setCopyBtnCopiedState() {
+          if (!el.copyRefBtn) return;
+          el.copyRefBtn.textContent = '✅ Đã copy!';
+          if (copyBtnTimer) clearTimeout(copyBtnTimer);
+          copyBtnTimer = setTimeout(() => {
+            el.copyRefBtn.textContent = '📋 Copy mã';
+            copyBtnTimer = null;
+          }, 3000);
+        }
+
+        function copyReferralCode(fromCta = false) {
+          const onCopied = () => {
+            setCopyBtnCopiedState();
+            showToast(
+              fromCta
+                ? `Đã copy mã ${REFERRAL_CODE} & mở trang chọn số đẹp!`
+                : `Đã copy mã ưu đãi ${REFERRAL_CODE}!`
+            );
+          };
+
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard
+              .writeText(REFERRAL_CODE)
+              .then(onCopied)
+              .catch(() => {
+                if (fallbackCopyText(REFERRAL_CODE)) {
+                  onCopied();
+                }
+              });
+          } else if (fallbackCopyText(REFERRAL_CODE)) {
+            onCopied();
+          }
+        }
+
+        if (el.copyRefBtn) {
+          el.copyRefBtn.addEventListener('click', () => copyReferralCode(false));
+        }
+        if (el.affiliateCtaBtn) {
+          el.affiliateCtaBtn.addEventListener('click', () => {
+            copyReferralCode(true);
+          });
+        }
 
         // Modals
         el.pinBtn.addEventListener('click', () => openModal(el.modalPin));
