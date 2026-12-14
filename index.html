@@ -2868,5 +2868,16 @@
     </div>
   </details>
 </div>
+    <button id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Về đầu trang" style="display: none; position: fixed; bottom: 22px; right: 22px; z-index: 9999; width: 42px; height: 42px; border-radius: 50%; background: #1E222D; color: #F0B90B; border: 1.5px solid #F0B90B; font-size: 18px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.5); align-items: center; justify-content: center; transition: opacity 0.3s;">
+  ↑
+</button>
+<script>
+  window.addEventListener('scroll', function() {
+    var btn = document.getElementById('backToTopBtn');
+    if (btn) {
+      btn.style.display = (window.scrollY > 250) ? 'flex' : 'none';
+    }
+  });
+</script>
   </body>
 </html>
